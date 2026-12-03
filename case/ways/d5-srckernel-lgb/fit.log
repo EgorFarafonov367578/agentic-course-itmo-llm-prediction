@@ -1,0 +1,27 @@
+rows=83813 prompts=6875 models=13 sources=7 (2s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4815.84it/s]
+embedded bge-small-en-v1.5 (583s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3624.82it/s]
+embedded multilingual-e5-small (1099s)
+pairs=83812 (1100s)
+classifier in_sample=0.9998 (1163s)
+source cross-fit accuracy=0.9094 (1485s)
+kNN-OOF raw CV=0.93688 mae=0.47750 (1516s)
+lgb fold 0: raw=0.8910 mae=0.4432 (1997s)
+lgb fold 1: raw=0.9523 mae=0.4687 (2486s)
+lgb fold 2: raw=0.9556 mae=0.4688 (2996s)
+lgb fold 3: raw=0.9443 mae=0.4640 (3444s)
+lgb fold 4: raw=0.9421 mae=0.4654 (3936s)
+LGB+kNNfeats raw CV=0.93671 mae=0.46188 (3939s)
+LGB+kNNfeats + λ honest CV=0.89886 mae=0.46188 cov=0.770 width=1.410
+blend w=0.05: cal=0.89586
+blend w=0.10: cal=0.89402
+blend w=0.15: cal=0.89265
+blend w=0.20: cal=0.89203
+blend w=0.25: cal=0.89194
+blend w=0.30: cal=0.89216
+blend w=0.35: cal=0.89292
+blend w=0.40: cal=0.89395
+BLEND(w=0.25) raw CV=0.90812 mae=0.46129 | src-bucket λ honest CV=0.89194 mae=0.46129 cov=0.784 width=1.446 (4074s)
+final boosters saved (4620s)
+params.json saved, total 4620s

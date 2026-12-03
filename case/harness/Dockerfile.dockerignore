@@ -1,0 +1,6 @@
+*
+!runner/main.py
+!cases/ar09/harness/pyproject.toml
+!cases/ar09/harness/uv.lock
+!cases/ar09/harness/models.json
+!cases/ar09/harness/fetch_models.py

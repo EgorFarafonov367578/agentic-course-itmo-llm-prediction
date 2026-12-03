@@ -1,0 +1,15 @@
+model 1/13 done (2s)
+model 2/13 done (4s)
+model 3/13 done (6s)
+model 4/13 done (7s)
+model 5/13 done (9s)
+model 6/13 done (11s)
+model 7/13 done (13s)
+model 8/13 done (15s)
+model 9/13 done (17s)
+model 10/13 done (19s)
+model 11/13 done (21s)
+model 12/13 done (23s)
+model 13/13 done (24s)
+RAW {"score": 0.9578809062287288, "mae": 0.48824085017463453, "coverage": 0.8271701135881885, "width": 1.7951269033186186, "rows": 83813}
+CALIB {"0.85/0.85": {"score": 0.95353, "mae": 0.48824, "coverage": 0.74819, "width": 1.52586, "rows": 83813}, "0.85/0.9": {"score": 0.95282, "mae": 0.48824, "coverage": 0.76368, "width": 1.56147, "rows": 83813}, "0.85/0.95": {"score": 0.95314, "mae": 0.48824, "coverage": 0.77776, "width": 1.59708, "rows": 83813}, "0.9/0.85": {"score": 0.95344, "mae": 0.48824, "coverage": 0.75981, "width": 1.58001, "rows": 83813}, "0.9/0.9": {"score": 0.95273, "mae": 0.48824, "coverage": 0.7753, "width": 1.61561, "rows": 83813}, "0.9/0.95": {"score": 0.95305, "mae": 0.48824, "coverage": 0.78939, "width": 1.65122, "rows": 83813}, "0.95/0.85": {"score": 0.95462, "mae": 0.48824, "coverage": 0.77076, "width": 1.63415, "rows": 83813}, "0.95/0.9": {"score": 0.95391, "mae": 0.48824, "coverage": 0.78625, "width": 1.66976, "rows": 83813}, "0.95/0.95": {"score": 0.95423, "mae": 0.48824, "coverage": 0.80034, "width": 1.70537, "rows": 83813}}

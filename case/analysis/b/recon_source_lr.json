@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.909369668189899,
+  "downstream": {
+    "score": 1.2095075767054175,
+    "mae": 0.6527004348566405,
+    "coverage": 0.795686679851833,
+    "width": 2.0540693087736592,
+    "rows": 83813
+  },
+  "classes": [
+    "Alpaca",
+    "Apps",
+    "BigCodeBench",
+    "DS1000",
+    "DollyDataset",
+    "Mbpp",
+    "ShareGPT"
+  ]
+}

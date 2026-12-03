@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "evaluation_id": "9d384da3f224727a3240d2aafd78fcb790e79cda4750e8d51c45a724d164d39e",
+  "scores": [
+    {
+      "candidate_id": "d5-srckernel-lgb",
+      "score": 0.8571962946206566
+    }
+  ]
+}

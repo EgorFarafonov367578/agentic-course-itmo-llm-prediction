@@ -1,0 +1,117 @@
+{
+  "comparison": {
+    "split": "public",
+    "dataset_id": "castillo-batched-v2",
+    "subset_id": "public-all",
+    "conditions_id": "ar09-c1-conditions-v1"
+  },
+  "direction": "minimize",
+  "baseline": 1.4792295985120796,
+  "integration": "left_step",
+  "horizon": 15,
+  "actual_proposals": 15,
+  "running": [],
+  "points": [
+    {
+      "proposals": 0,
+      "quality": 1.4792295985120796,
+      "source": "baseline"
+    },
+    {
+      "proposals": 1,
+      "quality": 1.4792295985120796,
+      "candidate_id": "s01-baseline",
+      "measurement_id": "m-s01-baseline-public",
+      "completion_order": 1,
+      "finished_at": "2026-11-18T20:49:16.818473+00:00",
+      "score": 1.4792295985120796,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 4,
+      "quality": 1.196767260692331,
+      "candidate_id": "b2-srcquantiles",
+      "measurement_id": "m-b2-srcquantiles-public",
+      "completion_order": 3,
+      "finished_at": "2026-11-18T21:40:10.659891+00:00",
+      "score": 1.196767260692331,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 4,
+      "quality": 1.0045775593432644,
+      "candidate_id": "c1-knn-minilm",
+      "measurement_id": "m-c1-knn-minilm-public",
+      "completion_order": 7,
+      "finished_at": "2026-11-19T12:59:30.873296+00:00",
+      "score": 1.0045775593432644,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 10,
+      "quality": 0.9488950551382351,
+      "candidate_id": "c3-knn-e5len",
+      "measurement_id": "m-c3-knn-e5len-public",
+      "completion_order": 12,
+      "finished_at": "2026-11-19T19:32:21.217647+00:00",
+      "score": 0.9488950551382351,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 10,
+      "quality": 0.9488950551382351,
+      "candidate_id": "b3-lgbm-lsa",
+      "measurement_id": "m-b3-lgbm-lsa-public",
+      "completion_order": 13,
+      "finished_at": "2026-11-19T19:40:20.608987+00:00",
+      "score": 0.9695846519125643,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 10,
+      "quality": 0.9488950551382351,
+      "candidate_id": "b5-lgbens",
+      "measurement_id": "m-b5-lgbens-public",
+      "completion_order": 15,
+      "finished_at": "2026-11-19T20:09:44.565558+00:00",
+      "score": 0.9503437145233699,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 13,
+      "quality": 0.8888899751360779,
+      "candidate_id": "d3-knn2-lgb-blend",
+      "measurement_id": "m-d3-knn2-lgb-blend-public",
+      "completion_order": 17,
+      "finished_at": "2026-11-24T15:01:17.971084+00:00",
+      "score": 0.8888899751360779,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 14,
+      "quality": 0.8648068083289608,
+      "candidate_id": "d4-knnfeat-lgb",
+      "measurement_id": "m-d4-knnfeat-lgb-public",
+      "completion_order": 18,
+      "finished_at": "2026-11-24T19:27:29.077437+00:00",
+      "score": 0.8648068083289608,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 15,
+      "quality": 0.8571962946206566,
+      "candidate_id": "d5-srckernel-lgb",
+      "measurement_id": "m-d5-srckernel-lgb-public",
+      "completion_order": 19,
+      "finished_at": "2026-11-25T15:33:19.049368+00:00",
+      "score": 0.8571962946206566,
+      "state": "succeeded"
+    }
+  ],
+  "final_quality": 0.8571962946206566,
+  "auc": 16.544765698987646,
+  "mean_quality": 1.1029843799325099,
+  "observed_auc": 16.544765698987646,
+  "observed_from": 0,
+  "covered_proposals": 15
+}

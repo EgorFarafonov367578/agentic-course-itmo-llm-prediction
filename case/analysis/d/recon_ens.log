@@ -1,0 +1,8 @@
+features: 76 (14s)
+[D1 reused] raw CV=0.94054 mae=0.46437
+[D3] raw CV=0.94172 mae=0.46233 (2430s)
+D1 vs saved OOF max|diff|=0.00e+00
+ENSEMBLE(D3) raw CV=0.93824 mae=0.46190
+ENS + λ CV=0.89684 mae=0.46190 cov=0.776 width=1.416
+ENS blend w=0.2: raw=0.91534 cal=0.89393 mae=0.46269 cov=0.786 width=1.444
+saved recon_ens.json (2442s)

@@ -1,0 +1,81 @@
+{
+  "D1_svd100_min400": {
+    "metrics": {
+      "score": 1.052084832336682,
+      "mae": 0.517487835336394,
+      "coverage": 0.6051776103385789,
+      "width": 1.0180460423530833,
+      "rows": 17424
+    },
+    "config": {
+      "learning_rate": 0.05,
+      "num_boost_round": 400,
+      "min_data_in_leaf": 400
+    },
+    "params": {
+      "objective": "quantile",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_data_in_leaf": 400,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "num_threads": 4,
+      "verbose": -1,
+      "seed": 17
+    },
+    "svd": 100
+  },
+  "D2_svd100_min200": {
+    "metrics": {
+      "score": 1.053275511798351,
+      "mae": 0.5175944539816854,
+      "coverage": 0.6106899396198472,
+      "width": 1.0268321804671665,
+      "rows": 17424
+    },
+    "config": {
+      "learning_rate": 0.05,
+      "num_boost_round": 400
+    },
+    "params": {
+      "objective": "quantile",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "num_threads": 4,
+      "verbose": -1,
+      "seed": 17
+    },
+    "svd": 100
+  },
+  "D3_svd100_800lr03": {
+    "metrics": {
+      "score": 1.0554597845239186,
+      "mae": 0.5127950897276234,
+      "coverage": 0.5918595451265771,
+      "width": 0.9817785683112628,
+      "rows": 17424
+    },
+    "config": {
+      "learning_rate": 0.03,
+      "num_boost_round": 800
+    },
+    "params": {
+      "objective": "quantile",
+      "learning_rate": 0.03,
+      "num_leaves": 63,
+      "min_data_in_leaf": 200,
+      "feature_fraction": 0.9,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "num_threads": 4,
+      "verbose": -1,
+      "seed": 17
+    },
+    "svd": 100
+  }
+}

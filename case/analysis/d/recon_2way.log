@@ -1,0 +1,25 @@
+model 1/13 done (1s)
+model 2/13 done (2s)
+model 3/13 done (3s)
+model 4/13 done (4s)
+model 5/13 done (5s)
+model 6/13 done (6s)
+model 7/13 done (7s)
+model 8/13 done (8s)
+model 9/13 done (9s)
+model 10/13 done (10s)
+model 11/13 done (11s)
+model 12/13 done (12s)
+model 13/13 done (13s)
+[bge-e5-ms256] raw CV=0.96011 mae=0.48904 cov=0.833 width=1.806
+[bge-e5-ms256] +src-bucket λ CV=0.94676 mae=0.48904 cov=0.785 width=1.544
+[bge-e5-ms256] blend w=0.40: raw=0.93724 cal=0.92061
+[bge-e5-ms256] blend w=0.45: raw=0.93259 cal=0.91784
+[bge-e5-ms256] blend w=0.50: raw=0.92931 cal=0.91593
+[bge-e5-ms256] blend w=0.55: raw=0.92729 cal=0.91521
+[bge-e5-ms256] blend w=0.60: raw=0.92648 cal=0.91521
+[bge-e5-ms256] blend w=0.65: raw=0.92685 cal=0.91609
+[bge-e5-ms256] blend w=0.70: raw=0.92838 cal=0.91799
+[bge-e5-ms256] blend w=0.75: raw=0.93102 cal=0.92098
+[bge-e5-ms256] blend w=0.80: raw=0.93478 cal=0.92445
+saved /home/egor/study/agents/project/arena-main-wt-d/cases/ar09/analysis/d/recon_2way_bge-e5-ms256.json

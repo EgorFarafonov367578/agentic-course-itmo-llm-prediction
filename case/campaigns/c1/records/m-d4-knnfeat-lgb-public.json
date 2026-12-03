@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "evaluation_id": "a9130a293121a3a92265a6475d7eac1b1671bc8a03b0f5b0d84ca389d4df1216",
+  "scores": [
+    {
+      "candidate_id": "d4-knnfeat-lgb",
+      "score": 0.8648068083289608
+    }
+  ]
+}

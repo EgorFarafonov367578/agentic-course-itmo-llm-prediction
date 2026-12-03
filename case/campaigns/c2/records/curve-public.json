@@ -1,0 +1,167 @@
+{
+  "comparison": {
+    "split": "public",
+    "dataset_id": "castillo-batched-v2",
+    "subset_id": "public-all (все 60 батчей)",
+    "conditions_id": "ar09-c2-conditions-v1"
+  },
+  "direction": "minimize",
+  "baseline": 0.8571962946206566,
+  "integration": "left_step",
+  "horizon": 20,
+  "actual_proposals": 20,
+  "running": [],
+  "points": [
+    {
+      "proposals": 0,
+      "quality": 0.8571962946206566,
+      "source": "baseline"
+    },
+    {
+      "proposals": 4,
+      "quality": 0.8571962946206566,
+      "candidate_id": "e1-richknn-lgb",
+      "measurement_id": "m-e1-public",
+      "completion_order": 2,
+      "finished_at": "2026-12-01T04:12:28.124882+00:00",
+      "score": 0.8610864897699084,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 5,
+      "quality": 0.8521170143619741,
+      "candidate_id": "e2b-dense-text-lgb",
+      "measurement_id": "m-e2b-public",
+      "completion_order": 4,
+      "finished_at": "2026-12-01T05:28:51.008399+00:00",
+      "score": 0.8521170143619741,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 5,
+      "quality": 0.8521170143619741,
+      "candidate_id": "e2-dense-text-lgb",
+      "measurement_id": "m-e2-public",
+      "completion_order": 5,
+      "finished_at": "2026-12-01T05:28:51.187850+00:00",
+      "score": null,
+      "state": "failed"
+    },
+    {
+      "proposals": 5,
+      "quality": 0.8521170143619741,
+      "candidate_id": "e3-hetero-blend",
+      "measurement_id": "m-e3-public",
+      "completion_order": 7,
+      "finished_at": "2026-12-01T10:55:56.098261+00:00",
+      "score": null,
+      "state": "failed"
+    },
+    {
+      "proposals": 10,
+      "quality": 0.8410599524246982,
+      "candidate_id": "e5-stack-affi",
+      "measurement_id": "m-e5-public",
+      "completion_order": 8,
+      "finished_at": "2026-12-01T14:31:44.395087+00:00",
+      "score": 0.8410599524246982,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 10,
+      "quality": 0.8410599524246982,
+      "candidate_id": "e6-lexknn-lgb",
+      "measurement_id": "m-e6-public",
+      "completion_order": 9,
+      "finished_at": "2026-12-01T14:37:55.614974+00:00",
+      "score": 1.715175151566109,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 13,
+      "quality": 0.8410599524246982,
+      "candidate_id": "e4-allfeat-lgb",
+      "measurement_id": "m-e4-public",
+      "completion_order": 10,
+      "finished_at": "2026-12-01T15:45:02.344741+00:00",
+      "score": 0.8470137586599902,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 14,
+      "quality": 0.838797764012359,
+      "candidate_id": "e9-lexknn-lgb",
+      "measurement_id": "m-e9-public",
+      "completion_order": 11,
+      "finished_at": "2026-12-01T16:23:33.710066+00:00",
+      "score": 0.838797764012359,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 15,
+      "quality": 0.838797764012359,
+      "candidate_id": "e11-stack2-affi",
+      "measurement_id": "m-e11-public",
+      "completion_order": 12,
+      "finished_at": "2026-12-01T17:05:49.528940+00:00",
+      "score": null,
+      "state": "failed"
+    },
+    {
+      "proposals": 15,
+      "quality": 0.8358687972365985,
+      "candidate_id": "e10-blende1e6-affi",
+      "measurement_id": "m-e10-public",
+      "completion_order": 13,
+      "finished_at": "2026-12-01T17:08:13.196835+00:00",
+      "score": 0.8358687972365985,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 20,
+      "quality": 0.8344906500369645,
+      "candidate_id": "e15-e2e9-stack",
+      "measurement_id": "m-e15-public",
+      "completion_order": 14,
+      "finished_at": "2026-12-01T18:48:43.604369+00:00",
+      "score": 0.8344906500369645,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 20,
+      "quality": 0.8344906500369645,
+      "candidate_id": "e13-lite-stack",
+      "measurement_id": "m-e13-public",
+      "completion_order": 15,
+      "finished_at": "2026-12-01T18:50:32.483344+00:00",
+      "score": 0.8433968429040966,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 20,
+      "quality": 0.8344906500369645,
+      "candidate_id": "e16-e4e9-stack",
+      "measurement_id": "m-e16-public",
+      "completion_order": 16,
+      "finished_at": "2026-12-01T20:38:19.929282+00:00",
+      "score": 0.8355841923548903,
+      "state": "succeeded"
+    },
+    {
+      "proposals": 20,
+      "quality": 0.8344906500369645,
+      "candidate_id": "e18-e1e4e9-stack",
+      "measurement_id": "m-e18-public",
+      "completion_order": 17,
+      "finished_at": "2026-12-01T20:38:38.427888+00:00",
+      "score": 0.8349468927659168,
+      "state": "succeeded"
+    }
+  ],
+  "final_quality": 0.8344906500369645,
+  "auc": 16.928948104807297,
+  "mean_quality": 0.8464474052403649,
+  "observed_auc": 16.928948104807297,
+  "observed_from": 0,
+  "covered_proposals": 20
+}

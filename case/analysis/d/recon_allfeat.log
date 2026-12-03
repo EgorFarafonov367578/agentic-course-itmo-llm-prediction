@@ -1,0 +1,15 @@
+all-fold 0 done
+all-fold 1 done
+all-fold 2 done
+all-fold 3 done
+all-fold 4 done
+all-models kNN raw CV=1.13870 mae=0.57312 (8s)
+features: 79 (21s)
+fold 0: raw=0.8964 mae=0.4461 (363s)
+fold 1: raw=0.9580 mae=0.4681 (623s)
+fold 2: raw=0.9640 mae=0.4737 (886s)
+fold 3: raw=0.9449 mae=0.4651 (1144s)
+fold 4: raw=0.9524 mae=0.4720 (1395s)
+LGB+all-feats raw CV=0.94274 mae=0.46483 (1397s)
+BLEND(w=0.2) + λ CV=0.89876 mae=0.46467 cov=0.784 width=1.442
+saved recon_allfeat.json (1400s)

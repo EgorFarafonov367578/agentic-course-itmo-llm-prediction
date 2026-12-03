@@ -1,0 +1,45 @@
+{
+  "configs": [
+    "D1",
+    "D3"
+  ],
+  "w_blend": 0.2,
+  "per_config": {
+    "D1": {
+      "score": 0.94054,
+      "mae": 0.46437,
+      "coverage": 0.63522,
+      "width": 0.98928,
+      "rows": 83813
+    },
+    "D3": {
+      "score": 0.94172,
+      "mae": 0.46233,
+      "coverage": 0.62311,
+      "width": 0.96006,
+      "rows": 83813
+    }
+  },
+  "ens_raw": {
+    "score": 0.93824,
+    "mae": 0.4619,
+    "coverage": 0.6306,
+    "width": 0.97467,
+    "rows": 83813
+  },
+  "ens_lambda": {
+    "score": 0.89684,
+    "mae": 0.4619,
+    "coverage": 0.77596,
+    "width": 1.41626,
+    "rows": 83813
+  },
+  "ens_blend_lambda": {
+    "score": 0.89393,
+    "mae": 0.46269,
+    "coverage": 0.78583,
+    "width": 1.44381,
+    "rows": 83813
+  },
+  "seconds": 2441.9629395008087
+}

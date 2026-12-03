@@ -1,0 +1,12 @@
+rows=83813 models=13 sources=7 (1s)
+classifier: vocab=297728 in_sample_accuracy=0.9998 (59s)
+source cross-fit accuracy=0.9094 (551s)
+base features: 70 (604s)
+fold 0: raw score=0.9646 mae=0.4776 cov=0.620 (1294s)
+fold 1: raw score=1.0819 mae=0.5235 cov=0.602 (1905s)
+fold 2: raw score=1.0447 mae=0.5093 cov=0.617 (2479s)
+fold 3: raw score=1.0478 mae=0.5108 cov=0.605 (2832s)
+fold 4: raw score=1.0196 mae=0.4999 cov=0.609 (3217s)
+internal CV: raw=1.0312 | calibrated(λ на всех OOF) λ=(1.55,1.40) score=0.9913 | calibrated(честные покфолдные λ) score=0.9915 mae=0.5040 cov=0.777 width=1.511 (3235s)
+final boosters saved (3775s)
+params.json saved, total 3776s

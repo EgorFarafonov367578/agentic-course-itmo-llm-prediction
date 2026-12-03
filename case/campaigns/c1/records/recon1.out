@@ -1,0 +1,30 @@
+rows=83813
+row median log1p: mean=5.635 std=1.033
+row IQR 0.1..0.9 log1p: mean=0.415
+model: groups=13 R2_of_row_median=0.0064
+source: groups=7 R2_of_row_median=0.1442
+model x source: groups=91 R2_of_row_median=0.2554
+model x category: groups=117 R2_of_row_median=0.1192
+model x source x category: groups=182 R2_of_row_median=0.3262
+cross-model corr of row median: mean=0.751 min=0.484 max=0.960
+  Qwen2.5-14B-Instruct     Qwen2.5-32B-Instruct     r=0.960 n=6631
+  gemma-3-12b-it           gemma-3-4b-it            r=0.944 n=5101
+  gemma-3-4b-it            Mixtral-8x7B-Instruct-v0.1 r=0.493 n=6576
+  gemma-3-12b-it           Mixtral-8x7B-Instruct-v0.1 r=0.484 n=5101
+corr(log1p input_tokens, row median) = 0.187
+sources: {'DollyDataset': 15569, 'Alpaca': 14979, 'ShareGPT': 14801, 'Apps': 14604, 'BigCodeBench': 8639, 'Mbpp': 7629, 'DS1000': 7592}
+models:
+  google/gemma-3-4b-it                       6633
+  microsoft/Phi-4-mini-instruct              6632
+  mistralai/Mixtral-8x7B-Instruct-v0.1       6632
+  mistralai/Ministral-8B-Instruct-2410       6632
+  mistralai/Mistral-7B-Instruct-v0.3         6632
+  Qwen/Qwen2.5-32B-Instruct                  6632
+  Qwen/Qwen2.5-14B-Instruct                  6631
+  meta-llama/Llama-3.3-70B-Instruct          6630
+  Qwen/Qwen2.5-7B-Instruct-1M                6629
+  meta-llama/Llama-3.2-3B-Instruct           6628
+  meta-llama/Llama-3.1-8B-Instruct           6625
+  meta-llama/Llama-3.2-1B-Instruct           5776
+  google/gemma-3-12b-it                      5101
+models per prompt: mean=12.19 p50=13 min=1 max=13

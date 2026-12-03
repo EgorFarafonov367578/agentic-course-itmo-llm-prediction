@@ -1,0 +1,300 @@
+{
+  "models": [
+    "Qwen/Qwen2.5-14B-Instruct",
+    "Qwen/Qwen2.5-32B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct-1M",
+    "google/gemma-3-12b-it",
+    "google/gemma-3-4b-it",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.2-1B-Instruct",
+    "meta-llama/Llama-3.2-3B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "microsoft/Phi-4-mini-instruct",
+    "mistralai/Ministral-8B-Instruct-2410",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "mistralai/Mixtral-8x7B-Instruct-v0.1"
+  ],
+  "classes": [
+    "Alpaca",
+    "Apps",
+    "BigCodeBench",
+    "DS1000",
+    "DollyDataset",
+    "Mbpp",
+    "ShareGPT"
+  ],
+  "k": 50,
+  "kernel_tau": 0.1,
+  "tau_len": 0.5,
+  "src_exp": 0.4,
+  "emb_models": [
+    "bge-small-en-v1.5",
+    "multilingual-e5-small"
+  ],
+  "emb_max_seq": {
+    "bge-small-en-v1.5": 256,
+    "multilingual-e5-small": 256
+  },
+  "emb_prefixes": {
+    "bge-small-en-v1.5": "",
+    "multilingual-e5-small": "query: "
+  },
+  "global_quantiles_tokens": [
+    59,
+    367,
+    779
+  ],
+  "candidate": "e1-richknn-lgb",
+  "feature_names": [
+    "avg_word_len",
+    "bullets_log",
+    "chars_log",
+    "chars_per_token",
+    "code0_x60x60x60",
+    "code10_x3dx3d",
+    "code11_x21x3d",
+    "code12_x3cx3d",
+    "code13_x3ex3d",
+    "code14_x2dx3e",
+    "code15_x7b",
+    "code16_x7d",
+    "code17_x5b",
+    "code18_x5d",
+    "code19_x3b",
+    "code1_def",
+    "code20_x3d",
+    "code21_x3c",
+    "code22_x3e",
+    "code23_x28x29",
+    "code24_null",
+    "code25_None",
+    "code26_true",
+    "code27_false",
+    "code28_dfx2e",
+    "code29_npx2e",
+    "code2_import",
+    "code30_torchx2e",
+    "code31_pltx2e",
+    "code3_class",
+    "code4_return",
+    "code5_printx28",
+    "code6_for",
+    "code7_if",
+    "code8_lambda",
+    "code9_selfx2e",
+    "digit_share",
+    "digits_log",
+    "distinct_word_ratio",
+    "ends_question",
+    "has_input_section",
+    "input_tokens_log",
+    "lines_per_char",
+    "markdown_headers_log",
+    "max_line_log",
+    "newlines_log",
+    "nonascii_log",
+    "nonascii_share",
+    "numbered_log",
+    "prefix_0",
+    "prefix_1",
+    "prefix_2",
+    "prefix_3",
+    "prefix_4",
+    "prefix_5",
+    "prefix_6",
+    "quotes_log",
+    "spaces_log",
+    "tabs_log",
+    "upper_share",
+    "words_log",
+    "words_per_line",
+    "model_Qwen/Qwen2.5-14B-Instruct",
+    "model_Qwen/Qwen2.5-32B-Instruct",
+    "model_Qwen/Qwen2.5-7B-Instruct-1M",
+    "model_google/gemma-3-12b-it",
+    "model_google/gemma-3-4b-it",
+    "model_meta-llama/Llama-3.1-8B-Instruct",
+    "model_meta-llama/Llama-3.2-1B-Instruct",
+    "model_meta-llama/Llama-3.2-3B-Instruct",
+    "model_meta-llama/Llama-3.3-70B-Instruct",
+    "model_microsoft/Phi-4-mini-instruct",
+    "model_mistralai/Ministral-8B-Instruct-2410",
+    "model_mistralai/Mistral-7B-Instruct-v0.3",
+    "model_mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "src_Alpaca",
+    "src_Apps",
+    "src_BigCodeBench",
+    "src_DS1000",
+    "src_DollyDataset",
+    "src_Mbpp",
+    "src_ShareGPT",
+    "knn_mean",
+    "knn_sd",
+    "knn_skew",
+    "knn_kurt",
+    "knn_q5",
+    "knn_q10",
+    "knn_q25",
+    "knn_q50",
+    "knn_q75",
+    "knn_q90",
+    "knn_q95",
+    "knn_frac_le_3.0",
+    "knn_frac_le_4.0",
+    "knn_frac_le_4.5",
+    "knn_frac_le_5.0",
+    "knn_frac_le_5.5",
+    "knn_frac_le_6.0",
+    "knn_frac_le_7.0",
+    "knn_top1",
+    "knn_sim_mean",
+    "knn_sim_std",
+    "knn_w_mean",
+    "knn_dlog_mean",
+    "knn_match_mean",
+    "knn_match_max",
+    "knn_w_sum"
+  ],
+  "bucket_edges": [
+    5.593984337629868,
+    6.114694348918076
+  ],
+  "lam_lo_table": [
+    [
+      1.45,
+      1.5,
+      1.55
+    ],
+    [
+      1.1,
+      1.1,
+      1.05
+    ],
+    [
+      1.15,
+      1.1,
+      1.1
+    ],
+    [
+      1.2,
+      1.15,
+      1.2
+    ],
+    [
+      1.4,
+      1.35,
+      1.2
+    ],
+    [
+      1.1,
+      1.1,
+      0.85
+    ],
+    [
+      1.6,
+      1.5,
+      1.35
+    ]
+  ],
+  "lam_hi_table": [
+    [
+      1.4,
+      1.3,
+      1.25
+    ],
+    [
+      1.1,
+      1.05,
+      1.15
+    ],
+    [
+      1.0,
+      1.1,
+      1.2
+    ],
+    [
+      1.15,
+      1.15,
+      1.0
+    ],
+    [
+      1.3,
+      1.2,
+      1.15
+    ],
+    [
+      1.15,
+      1.15,
+      1.35
+    ],
+    [
+      1.45,
+      1.4,
+      1.4
+    ]
+  ],
+  "cv": {
+    "score": 0.8994384236036493,
+    "mae": 0.4648650516523048,
+    "coverage": 0.7777997891755497,
+    "width": 1.4214129248157883,
+    "rows": 83813.0
+  },
+  "raw_cv": {
+    "score": 0.9207009547838574,
+    "mae": 0.4648650516523048,
+    "coverage": 0.6784586680970174,
+    "width": 1.0965458216670718,
+    "rows": 83813.0
+  },
+  "calibration_folds": {
+    "0": {
+      "score": 0.86639,
+      "mae": 0.44871,
+      "coverage": 0.77125,
+      "width": 1.42211,
+      "rows": 17146
+    },
+    "1": {
+      "score": 0.9194,
+      "mae": 0.47727,
+      "coverage": 0.78151,
+      "width": 1.43184,
+      "rows": 16326
+    },
+    "2": {
+      "score": 0.90882,
+      "mae": 0.46829,
+      "coverage": 0.77746,
+      "width": 1.40106,
+      "rows": 16283
+    },
+    "3": {
+      "score": 0.90387,
+      "mae": 0.46654,
+      "coverage": 0.7783,
+      "width": 1.39999,
+      "rows": 17424
+    },
+    "4": {
+      "score": 0.90008,
+      "mae": 0.46424,
+      "coverage": 0.78072,
+      "width": 1.45282,
+      "rows": 16634
+    }
+  },
+  "lgb_params": {
+    "objective": "quantile",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 300,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "seed": 17,
+    "rounds": 350
+  },
+  "train_rows": 83813,
+  "train_source": "cases/ar09/dataset/data/castillo.train.jsonl"
+}

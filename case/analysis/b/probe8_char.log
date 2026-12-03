@@ -1,0 +1,5 @@
+word tfidf+SVD: 90s
+char tfidf+SVD: (66389, 300000) explained=0.209 (427s)
+F_char100: raw score=1.0648 mae=0.5207 cov=0.598 width=1.035 (996s)
+F_word_plus_char: raw score=1.0572 mae=0.5159 cov=0.590 width=0.986 (1746s)
+saved probe8_char.json

@@ -1,0 +1,1262 @@
+{
+  "C0": {
+    "base": {
+      "score": 1.125400527300013,
+      "below_lo": 0.16607555078199018,
+      "above_hi": 0.18707281600274026
+    },
+    "global": {
+      "lam_lo": 1.5,
+      "lam_hi": 1.4,
+      "score": 1.0859189869007757,
+      "below_lo": 0.09591803223432012,
+      "above_hi": 0.09702547207282056
+    },
+    "per_model": {
+      "score": 1.0842105370277009,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.2,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.3,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C0b_min400": {
+    "base": {
+      "score": 1.1206164256914881,
+      "below_lo": 0.1684306083927296,
+      "above_hi": 0.18808278036497733
+    },
+    "global": {
+      "lam_lo": 1.45,
+      "lam_hi": 1.35,
+      "score": 1.082208119103761,
+      "below_lo": 0.10149741006748583,
+      "above_hi": 0.10748408963371085
+    },
+    "per_model": {
+      "score": 1.0807490575210923,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.25,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.3,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C0c_600lr04": {
+    "base": {
+      "score": 1.130631843164232,
+      "below_lo": 0.17472333362484876,
+      "above_hi": 0.194971791325958
+    },
+    "global": {
+      "lam_lo": 1.55,
+      "lam_hi": 1.4,
+      "score": 1.0846377957469007,
+      "below_lo": 0.0976782844680572,
+      "above_hi": 0.10587795341583221
+    },
+    "per_model": {
+      "score": 1.0829487472956614,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.5,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C0d_reg": {
+    "base": {
+      "score": 1.1238087807222288,
+      "below_lo": 0.16792364481758423,
+      "above_hi": 0.18637463651668199
+    },
+    "global": {
+      "lam_lo": 1.5,
+      "lam_hi": 1.35,
+      "score": 1.0857982572987823,
+      "below_lo": 0.09909459402830616,
+      "above_hi": 0.10682533305639368
+    },
+    "per_model": {
+      "score": 1.0842324135649721,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.25,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.3,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.3,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.3,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C0e_min800_l2": {
+    "base": {
+      "score": 1.122098639820736,
+      "below_lo": 0.17419742154590642,
+      "above_hi": 0.18735351348987714
+    },
+    "global": {
+      "lam_lo": 1.5,
+      "lam_hi": 1.4,
+      "score": 1.0833582065073322,
+      "below_lo": 0.1041000052837174,
+      "above_hi": 0.09738524312387949
+    },
+    "per_model": {
+      "score": 1.0817083400698215,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.25,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.3,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.3,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C1_800_lr03": {
+    "base": {
+      "score": 1.1351590792455055,
+      "below_lo": 0.1732570564956929,
+      "above_hi": 0.19626939944174793
+    },
+    "global": {
+      "lam_lo": 1.55,
+      "lam_hi": 1.45,
+      "score": 1.089057636036354,
+      "below_lo": 0.0992765862084044,
+      "above_hi": 0.09868524257728804
+    },
+    "per_model": {
+      "score": 1.0872976446488336,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.9,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C2_800_lr03_lv127": {
+    "base": {
+      "score": 1.1705659189657123,
+      "below_lo": 0.19127888280350405,
+      "above_hi": 0.2280723450231026
+    },
+    "global": {
+      "lam_lo": 1.7,
+      "lam_hi": 1.6,
+      "score": 1.1031719565656217,
+      "below_lo": 0.10529414819187546,
+      "above_hi": 0.10425457679245557
+    },
+    "per_model": {
+      "score": 1.1008286194575319,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.9,
+          "lam_hi": 1.75,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.95,
+          "lam_hi": 1.75,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 2.05,
+          "lam_hi": 1.6,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.6,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.65,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.7,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.6,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.5,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.7,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.45,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C3_800_lr03_nosub": {
+    "base": {
+      "score": 1.135161731914012,
+      "below_lo": 0.1702713917676039,
+      "above_hi": 0.1942029193449648
+    },
+    "global": {
+      "lam_lo": 1.5,
+      "lam_hi": 1.4,
+      "score": 1.0957596365234603,
+      "below_lo": 0.1014931967583483,
+      "above_hi": 0.10618545665894152
+    },
+    "per_model": {
+      "score": 1.0939537564942003,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.25,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.3,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.3,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C4_800_lr03_groups": {
+    "base": {
+      "score": 1.1303032473591006,
+      "below_lo": 0.17361776130715526,
+      "above_hi": 0.19603992212893728
+    },
+    "global": {
+      "lam_lo": 1.55,
+      "lam_hi": 1.45,
+      "score": 1.084597960677554,
+      "below_lo": 0.09755236346145436,
+      "above_hi": 0.09788621696765636
+    },
+    "per_model": {
+      "score": 1.0828511945524848,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "C5_1500_lr02_groups": {
+    "base": {
+      "score": 1.1405617757940585,
+      "below_lo": 0.1797238711064469,
+      "above_hi": 0.2075328729211305
+    },
+    "global": {
+      "lam_lo": 1.6,
+      "lam_hi": 1.5,
+      "score": 1.0886079828919086,
+      "below_lo": 0.10109017665835847,
+      "above_hi": 0.10071712798985527
+    },
+    "per_model": {
+      "score": 1.086367084994444,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.65,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.65,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.95,
+          "lam_hi": 1.55,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.4,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.6,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.5,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.6,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "D1_svd100_min400": {
+    "base": {
+      "score": 1.0520848323366778,
+      "below_lo": 0.18690287160931102,
+      "above_hi": 0.2079195180520938
+    },
+    "global": {
+      "lam_lo": 1.6,
+      "lam_hi": 1.4,
+      "score": 1.0039731670722503,
+      "below_lo": 0.10374872917486555,
+      "above_hi": 0.11709806397306398
+    },
+    "per_model": {
+      "score": 1.0020131274710282,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "D2_svd100_min200": {
+    "base": {
+      "score": 1.0532755117983479,
+      "below_lo": 0.18481976602241754,
+      "above_hi": 0.20449029435771862
+    },
+    "global": {
+      "lam_lo": 1.55,
+      "lam_hi": 1.4,
+      "score": 1.0083149292378855,
+      "below_lo": 0.10660382686897839,
+      "above_hi": 0.11640348288075561
+    },
+    "per_model": {
+      "score": 1.0066259713838914,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.3,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "D3_svd100_800lr03": {
+    "base": {
+      "score": 1.0554597845239206,
+      "below_lo": 0.1937505465914557,
+      "above_hi": 0.21438990828195373
+    },
+    "global": {
+      "lam_lo": 1.65,
+      "lam_hi": 1.45,
+      "score": 1.0035844285737465,
+      "below_lo": 0.10556423269491452,
+      "above_hi": 0.11742720312796072
+    },
+    "per_model": {
+      "score": 1.0012891540632642,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.6,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.6,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 2.05,
+          "lam_hi": 1.5,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.4,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.5,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "E_svd100": {
+    "base": {
+      "score": 1.0520848323366778,
+      "below_lo": 0.18690287160931102,
+      "above_hi": 0.2079195180520938
+    },
+    "global": {
+      "lam_lo": 1.6,
+      "lam_hi": 1.4,
+      "score": 1.0039731670722503,
+      "below_lo": 0.10374872917486555,
+      "above_hi": 0.11709806397306398
+    },
+    "per_model": {
+      "score": 1.0020131274710282,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.3,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.35,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.65,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.55,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.35,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  },
+  "E_svd200": {
+    "base": {
+      "score": 1.0523154658896527,
+      "below_lo": 0.19593661634381332,
+      "above_hi": 0.20979774294168235
+    },
+    "global": {
+      "lam_lo": 1.65,
+      "lam_hi": 1.45,
+      "score": 1.0020499799562639,
+      "below_lo": 0.10808693446004053,
+      "above_hi": 0.11281321967874999
+    },
+    "per_model": {
+      "score": 0.9998120434588251,
+      "table": {
+        "Qwen/Qwen2.5-14B-Instruct": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-32B-Instruct": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "Qwen/Qwen2.5-7B-Instruct-1M": {
+          "lam_lo": 2.0,
+          "lam_hi": 1.45,
+          "n": 1377
+        },
+        "google/gemma-3-12b-it": {
+          "lam_lo": 1.85,
+          "lam_hi": 1.35,
+          "n": 1055
+        },
+        "google/gemma-3-4b-it": {
+          "lam_lo": 1.75,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "lam_lo": 1.8,
+          "lam_hi": 1.5,
+          "n": 1378
+        },
+        "meta-llama/Llama-3.2-1B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.45,
+          "n": 1213
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "lam_lo": 1.45,
+          "lam_hi": 1.4,
+          "n": 1377
+        },
+        "meta-llama/Llama-3.3-70B-Instruct": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.55,
+          "n": 1378
+        },
+        "microsoft/Phi-4-mini-instruct": {
+          "lam_lo": 1.6,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Ministral-8B-Instruct-2410": {
+          "lam_lo": 1.7,
+          "lam_hi": 1.45,
+          "n": 1378
+        },
+        "mistralai/Mistral-7B-Instruct-v0.3": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.4,
+          "n": 1378
+        },
+        "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+          "lam_lo": 1.4,
+          "lam_hi": 1.35,
+          "n": 1378
+        }
+      }
+    }
+  }
+}

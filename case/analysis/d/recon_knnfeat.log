@@ -1,0 +1,10 @@
+kNN feats max|lo-pred-hi diff| vs oof_knn: 0.00e+00 (20s)
+base features: 76 (45s)
+fold 0: raw=0.8879 (434s)
+fold 1: raw=0.9587 (875s)
+fold 2: raw=0.9633 (1344s)
+fold 3: raw=0.9536 (1791s)
+fold 4: raw=0.9472 (2272s)
+LGB+kNNfeats raw CV=0.94175 mae=0.46371 cov=0.634
+BLEND(w=0.6) raw=0.91720 mae=0.47189 | +src-bucket λ honest CV=0.91170 mae=0.47189 cov=0.788 width=1.482
+saved recon_knnfeat.json (2286s)

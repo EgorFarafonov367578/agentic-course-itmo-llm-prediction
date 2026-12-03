@@ -1,0 +1,18 @@
+rows=83813 prompts=6875 models=13 sources=7 (1s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10588.86it/s]
+embedded bge-small-en-v1.5 (284s)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7138.17it/s]
+embedded multilingual-e5-small (592s)
+pairs=83812 (592s)
+classifier in_sample=0.9998 (623s)
+source cross-fit accuracy=0.9094 (791s)
+kNN-OOF raw CV=0.96011 mae=0.48904 (809s)
+lgb fold 0: raw=0.9664 mae=0.4791 (1073s)
+lgb fold 1: raw=1.0831 mae=0.5237 (1304s)
+lgb fold 2: raw=1.0405 mae=0.5075 (1511s)
+lgb fold 3: raw=1.0502 mae=0.5146 (1720s)
+lgb fold 4: raw=1.0182 mae=0.4992 (1922s)
+BLEND raw CV=0.92786 mae=0.47687 | src-bucket λ honest CV=0.91583 mae=0.47687 cov=0.790 width=1.474 (1929s)
+final boosters saved (2179s)
+params.json saved, total 2179s
+exit=0
