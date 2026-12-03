@@ -1,0 +1,620 @@
+{
+  "journal_path": "/home/egor/arena-ar09-c2/search/search.sqlite3",
+  "journal_sha256": "b41a2a95a8a7031acab20b7f9a270c49c075a014d45c8102232f3461b7c2ecbd",
+  "journal_bytes": 3227721728,
+  "max_solutions": 20,
+  "stopped_at": null,
+  "stop_reason": null,
+  "finalization": {
+    "batch_digest": "eb79d9f24a6d2438d2507eb6946afb35f7e6735fb534415e06d66e8ad51f555d",
+    "finalized_at": "2026-12-01T21:12:13.319242+00:00"
+  },
+  "candidates": [
+    {
+      "proposal": 1,
+      "id": "d5-srckernel-lgb",
+      "hypothesis": "Чатовые источники (Alpaca/ShareGPT/Dolly — 54% строк, ~70% ошибки d4) семантически однородны, их kNN-окрестности замусорены чужими источниками с другими профилями длины; ядро источника w *= match^0.4 (match = p(src строки == src соседя), LR-вероятности × истинные источники train) очищает пул соседей; ожидание −0.005…−0.006 к d4 CV 0.89732; опровержение — честный family-CV хуже 0.8923",
+      "change": "origin: c1-transfer; c1_proposal: 15; c1_id: d5-srckernel-lgb; c1_digest: 72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8; c1_parents: d4-knnfeat-lgb, d3-knn2-lgb-blend, b3-lgbm-lsa, c4-knn-ens3len, b4-srclambda; изменений нет. Как d4-knnfeat-lgb, но kNN-вес соседя (и в признаках, и в бленд-ветке) домножается на match^0.4; pairs.npz дополнен psrc; бленд w=0.25. fit.py 4620 с: честный family-CV 0.89194 (raw blend 0.90812; MAE 0.46129, cov 0.784, width 1.446); kNN+src-kernel raw 0.93688; LGB+srcKNNfeats raw 0.93671; dedicated-тайминг худший 52.1 с (train-0017, двойной замер, 4 потока); selftest зелёный; пакет 157 МБ",
+      "parents": [],
+      "created_at": "2026-11-30T23:17:09.913647+00:00",
+      "digest": "72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8",
+      "resources": {
+        "seconds": 21600.0,
+        "tokens_complete": false,
+        "total_tokens": 150000
+      }
+    },
+    {
+      "proposal": 2,
+      "id": "e1-richknn-lgb",
+      "hypothesis": "Свёртка соседей в одну тройку квантилей (d5) теряет форму распределения длин ответов, которая у чатовых источников мультимодальна и с тяжёлым хвостом. Если подать в бустинг моменты, квантили, доли ниже порогов и сводки сходства/источника того же взвешенного распределения, LightGBM различит режимы ответа, недоступные медиане соседей, и снизит pinball-потери интервалов. Ожидание: raw-CV LGB улучшится заметно относительно 6-признаковой ветки d5 (0.93624), а после lambda-калибровки получится механизм вокруг 0.89-0.90, отличный по ошибкам от d5 и пригодный для гетерогенного бленда.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level, d4 family-CV 0.89732; diff: replaces the six control kNN features (neighbour lo/pred/hi, s_max, mean|dlog1p input_tokens|, mean weight) with 26 descriptors of the source+length-kernel weighted neighbour response distribution (4 weighted moments, 7 quantiles, 7 threshold fractions, 8 similarity/source summaries), retrains the three quantile LightGBM boosters on 62 row features + 13 model one-hot + 7 OOF source probabilities + the 26 rich features, drops the TF-IDF SVD components carried by d5, and refits the source x predicted-tercile lambda tables",
+      "parents": [],
+      "created_at": "2026-12-01T03:07:21.201618+00:00",
+      "digest": "ae3e4b91e0e02cab05739725041caded7edaaae2a99b0ee0265fc499fd374c1f",
+      "resources": {
+        "seconds": 3600.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 3,
+      "id": "e2-dense-text-lgb",
+      "hypothesis": "Контроль использует две замороженные эмбеддинги только для выбора соседей, а бустеру даёт шесть сводных kNN-признаков и TF-IDF SVD. Если добавить 64 ведущих PCA-направления конкатенированного эмбеддинга, бустер получит плотную семантическую близость, ортогональную разреженному словарю, и сможет отделить строки с похожим словарём, но разной семантикой. Ожидание: raw-CV LGB улучшится относительно 6-признаковой ветки, а после lambda-калибровки получится механизм около 0.89-0.90, ошибающийся иначе, чем kNN-ветки, и дающий выигрыш в бленде.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: keeps the control embeddings, pair table, source classifier and six source+length-kernel kNN features, adds 64 PCA components of the concatenated prompt embedding and 100 TF-IDF SVD components as LightGBM inputs, giving 252 features for the three quantile boosters (400 rounds), and refits the source x predicted-tercile lambda tables",
+      "parents": [],
+      "created_at": "2026-12-01T03:32:18.833749+00:00",
+      "digest": "c46aae236fb4b0bbc308bc662f97f0afcb2b1050906fd4447883134c24f40397",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 4,
+      "id": "e3-hetero-blend",
+      "hypothesis": "e1 (распределение соседей) и e2 (плотные и текстовые координаты) ошибаются на разных строках: первая сильна там, где локальная окрестность информативна, вторая — где нужна глобальная семантика. Равное усреднение их квантильных троек должно уменьшить дисперсию ошибки сильнее, чем даёт любая из веток, и обойти контроль d5 по честному family-CV. Ожидание: около 0.88 при покрытии ~0.78 и ширине ~1.42, устойчиво к выбору веса на плато 0.4-0.6.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: equal-weight blend 0.5*e2-dense-text-lgb + 0.5*e1-richknn-lgb of the six quantile boosters outputs (two feature views over the same frozen neighbours), with its own source x predicted-tercile lambda tables fitted on the blended OOF triples; weight fixed at the centre of the flat 0.4-0.6 plateau (CV 0.88449/0.88354/0.88354/0.88468)",
+      "parents": [
+        "e1-richknn-lgb",
+        "e2-dense-text-lgb"
+      ],
+      "created_at": "2026-12-01T03:45:16.600239+00:00",
+      "digest": "30327ffa7a276761d376f55ab6c8939ad0687bbcade1704563b7f8963921b3b3",
+      "resources": {
+        "seconds": 900.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 5,
+      "id": "e2b-dense-text-lgb",
+      "hypothesis": "Контроль использует две замороженные эмбеддинги только для выбора соседей, а бустеру даёт шесть сводных kNN-признаков и TF-IDF SVD. Если добавить 64 ведущих PCA-направления конкатенированного эмбеддинга, бустер получит плотную семантическую близость, ортогональную разреженному словарю, и сможет отделить строки с похожим словарём, но разной семантикой. Ожидание: после lambda-калибровки около 0.89-0.90 и ошибающиеся иначе, чем kNN-ветки, строки — выигрыш в бленде.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: same mechanism as proposal 3 (e2-dense-text-lgb, digest c46aae23) but fixes the shipped TF-IDF vocabulary mapping: sklearn vocabulary_ insertion order is not index order, so solve.py now reads term->index values from the dict instead of enumerating it; artifacts and boosters are unchanged from proposal 3",
+      "parents": [],
+      "created_at": "2026-12-01T04:17:31.240019+00:00",
+      "digest": "89006333120616d52c962e73f654f8a48b7fa7349c07e3afa7c18e70ed0223da",
+      "resources": {
+        "seconds": 600.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 6,
+      "id": "e4-allfeat-lgb",
+      "hypothesis": "Один квантильный бустер на объединённом входе (PCA эмбеддингов + TF-IDF SVD + 6 kNN + 26 rich + 60 признаков строки + one-hot модели + вероятности источника) сам распределяет сплиты между локальным и глобальным представлением, поэтому даёт меньше листового шума, чем усреднение двух независимо откалиброванных троек e1 и e2.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 и public 0.85720 — уровень сравнения, d4 family-CV 0.89732, b3 0.9917; diff: объединяет входы e1-richknn-lgb (26 описателей распределения соседей) и e2-dense-text-lgb (PCA64 эмбеддингов + SVD100 TF-IDF + 6 kNN-признаков) в один квантильный LightGBM на 278 признаках и заменяет мультипликативную λ-калибровку аффинной по источнику × терцилю (λ и аддитивный сдвиг минимизируют pinball на OOF-фолдах); честный family-CV 0.88718 (сырые тройки 0.93319), λ-вариант того же снимка 0.89211.",
+      "parents": [
+        "e1-richknn-lgb",
+        "e2-dense-text-lgb"
+      ],
+      "created_at": "2026-12-01T11:38:59.823808+00:00",
+      "digest": "9c555e970c57d53a22f0d097ba72164eb42a71fd184c9ab53bf38c081469e6fe",
+      "resources": {
+        "seconds": 2400.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 7,
+      "id": "e5-stack-affi",
+      "hypothesis": "Веса смеси четырёх ветвей (rich-kNN LGB, dense-text LGB, all-feature LGB и kNN-тройка контроля) зависят от ячейки «источник × терциль предсказания» и подгоняются 0.5-квантильной регрессией по OOF: разные семейства и длины ответа по-разному выигрывают от локального и глобального представления, поэтому обученный стек должен дать лучшую точку, чем равный бленд.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 и public 0.85720 — уровень сравнения; diff: смешивает четыре тройки (e1 rich-kNN, e2 dense-text, e4 all-feature и контрольный kNN) с весами-симплексом по источнику × терцилю, подогнанными 0.5-квантильной регрессией на OOF, и калибрует смесь аффинно по тем же ячейкам; средние веса 0.41/0.21/0.31/0.06; честный family-CV 0.87966 (MAE 0.45549, покрытие 0.798), до калибровки 0.91815.",
+      "parents": [
+        "e1-richknn-lgb",
+        "e2-dense-text-lgb",
+        "e4-allfeat-lgb"
+      ],
+      "created_at": "2026-12-01T12:34:12.410540+00:00",
+      "digest": "47ad1ed2cae3394e0efb87089c3d628d9c2c258745b063e30a6c233b815cea66",
+      "resources": {
+        "seconds": 3000.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 8,
+      "id": "e6-lexknn-lgb",
+      "hypothesis": "Семантические соседи (эмбеддинги) и лексические соседи (косинус TF-IDF SVD) несут разный сигнал: эмбеддинги ловят перефраз, лексика — общие токены кода и форматирование. Один бустер на объединённом входе должен дать лучшую точку, чем модель только с семантическим kNN-блоком.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5; c1_measurements: d5 family-CV 0.89194 и public 0.85720 — уровень сравнения, d4 family-CV 0.89732; diff: к входу e4 добавлен второй kNN-блок с теми же 26 описателями, но в пространстве косинуса TF-IDF SVD (prompt_svd.npy, 6875×100), всего 304 признака; интервалы калибруются аффинно по источнику × терцилю; честный family-CV 0.88056 (MAE 0.45578, покрытие 0.796), сырые тройки 0.92535 — лучше e4 (0.88718) и e2b (0.89107) и почти как 4-ветвевой стек e5 (0.87966) при одной модели вместо девяти бустеров.",
+      "parents": [
+        "e4-allfeat-lgb"
+      ],
+      "created_at": "2026-12-01T13:00:01.795133+00:00",
+      "digest": "1c4c7d6b8de947185109991ca7e6a16cb132a0ecbe9ad8706aacd2133e211f92",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 9,
+      "id": "e7-blende1e6-affi",
+      "hypothesis": "Семантические соседи сглаживают различия кода, идентификаторов и форматирования, а лексический TF-IDF/SVD-вид e6 их сохраняет; e1 резче описывает форму распределения длин в семантической окрестности. Ошибки двух бустингов частично независимы, поэтому фиксированный равновесный бленд их троек снизит pinball-потери без обучения новых весов: ожидание family-CV около 0.874-0.876 против 0.8806 у e6 и 0.8958 у e1. Опровержение — CV хуже 0.8805 или выход за 120 с на батч в public.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6 (через ветки e1/e6); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: без нового обучения бустингов — снимок содержит бустеры e1 (26 rich-семантических kNN-дескрипторов) и e6 (семантические и лексические kNN-виды + PCA64 эмбеддингов + SVD100 TF-IDF), предсказания усредняются 0.5/0.5 и калибруются аффинно (λ и аддитивный сдвиг) по источникам × терцилям прогноза; таблицы пересчитаны на OOF-бленде, честная family-CV 0.874643 (MAE 0.453082, покрытие 0.7979, ширина 1.4125); selftest зелёный; снимок 161 МиБ.",
+      "parents": [
+        "e1-richknn-lgb",
+        "e6-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T13:56:34.266827+00:00",
+      "digest": "dad7183fc843c12a56899342da807f54c6a8b08033208e7ba278f32f53903d0f",
+      "resources": {
+        "seconds": 1800.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 10,
+      "id": "e8-stack2-affi",
+      "hypothesis": "Источники по-разному выигрывают от семантической (e1) и лексической (e6) опоры: кодовые BigCodeBench/Mbpp/DS1000 должны сильнее опираться на лексический вид, чатовые — на форму распределения семантических соседей. Выученные по «источник × терциль» веса-симплекс дадут лучше фиксированного 0.5/0.5, а пятибакетная калибровка тоньше терцильной; ожидание family-CV ниже 0.8746 (e7). Опровержение — CV не лучше e7 или ухудшение покрытия ниже 0.79 при ширине больше 1.45.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8 (через ветки e1/e6); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: вместо фиксированного бленда e7 — выученные квантильной регрессией 0.5 веса-симплекс над тройками e1 и e6 в ячейках «источник × терциль среднего прогноза» (средние веса 0.438/0.562) и аффинная калибровка по «источник × квинтиль прогноза»; честная family-CV 0.873655 (MAE 0.452402, покрытие 0.7966, ширина 1.4057), сырой стек 0.910680; снимок 161 МиБ; smoke-solve на двух строках валиден.",
+      "parents": [
+        "e1-richknn-lgb",
+        "e6-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T14:21:13.833772+00:00",
+      "digest": "3c51217d0dd9e3961414a0b76911623d79eaa10b5cd7351eaf9a84124672208f",
+      "resources": {
+        "seconds": 1200.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 11,
+      "id": "e9-lexknn-lgb",
+      "hypothesis": "Механизм e6 (семантические и лексические kNN-виды в одном бустинге) верен по локальной CV 0.880549, но боевой снимок e6 подавал лексический блок не в том порядке колонок, в котором обучался бустер, и дал public 1.715. Исправленный порядок колонок должен вернуть качество уровня e6 на public (ожидание около 0.84-0.85, не хуже контроля 0.85720). Опровержение — public хуже 0.8572.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6 (через ветку e6); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: снимок e6 с исправленным порядком признаков — base, onehot, probas, knn6, rich26, PCA64, SVD100, lex26 (как при обучении), вместо ошибочного knn-rich-lex-PCA-SVD; модели, OOF и таблицы калибровки те же, честная family-CV 0.880549 (MAE 0.455781, покрытие 0.7954, ширина 1.4030); selftest зелёный; дефект прежнего снимка зафиксирован в findings, замер m-e6-public 1.715 остаётся как отрицательный результат.",
+      "parents": [
+        "e6-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T14:52:51.294004+00:00",
+      "digest": "f5d17bc17ffbb5e7dd42603b7a694b4cd3e3ec6583930267fd7e5b2a008c7d53",
+      "resources": {
+        "seconds": 1800.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 12,
+      "id": "e10-blende1e6-affi",
+      "hypothesis": "Бленд 0.5/0.5 веток e1 и e6 с аффинной калибровкой даёт локальную CV 0.874643; прежний снимок e7 ломал развёртывание ветки e6 порядком колонок и не измерялся на public. Исправленный порядок должен вернуть ожидаемое качество уровня CV (public около 0.835-0.845). Опровержение — public хуже e5 0.8411 или выход за 120 с на батч.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8 (через ветки e1/e6); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: снимок e7 с исправленным порядком колонок ветки e6 (knn6-rich26-PCA64-SVD100-lex26, как при обучении); веса 0.5/0.5 и таблицы аффинной калибровки по источник×терциль прежние, честная family-CV 0.874643 (MAE 0.453082, покрытие 0.7979, ширина 1.4125); smoke-solve валиден; снимок 161 МиБ; риск времени решения из-за двух веток проверяется public-замером.",
+      "parents": [
+        "e7-blende1e6-affi"
+      ],
+      "created_at": "2026-12-01T14:58:37.364390+00:00",
+      "digest": "3e349c18e281814dd363f652ea4babfb6e23fe1a97e822c263b3390615bed237",
+      "resources": {
+        "seconds": 900.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 13,
+      "id": "e11-stack2-affi",
+      "hypothesis": "Выученные по «источник × терциль» веса над e1/e6 дают локальную CV 0.873655 — лучший результат своей семьи; прежний снимок e8 ломал развёртывание ветки e6 порядком колонок. Исправленный порядок должен сохранить локальное преимущество и дать public не хуже e5 0.8411. Опровержение — public хуже 0.8411 или таймаут батча.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8 (через ветки e1/e6); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: снимок e8 с исправленным порядком колонок ветки e6; таблица весов источника×терциль (средние 0.438/0.562), границы квинтилей и аффинные таблицы прежние, честная family-CV 0.873655 (MAE 0.452402, покрытие 0.7966, ширина 1.4057); smoke-solve валиден; снимок 161 МиБ.",
+      "parents": [
+        "e8-stack2-affi"
+      ],
+      "created_at": "2026-12-01T14:58:38.237302+00:00",
+      "digest": "a7777806e6803cee77b15f65fb3cd2475ded164a774862c75c4e223833abe6b0",
+      "resources": {
+        "seconds": 900.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 14,
+      "id": "e13-lite-stack",
+      "hypothesis": "Стек e5 подтвердил механизм на public (0.84106), но суммирует четыре ветки; самая слабая по среднему весу ветка e2 (около 0.21) может быть удалена почти без потери качества, что снижает время решения и оставляет запас до 120 с на батч. Ожидание family-CV не хуже 0.883 и public в пределах 0.006 от e5. Опровержение — CV хуже 0.883 или public хуже 0.847.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8 (через ветки e1/e4/kNN); c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: стек e5 без ветки e2 — выученные веса-симплекс по источнику × терцилю над e1, e4 и контрольной kNN-тройкой (средние 0.458/0.456/0.086) и аффинная калибровка по источнику × терцилю; честная family-CV 0.881151 (MAE 0.456364, покрытие 0.7985, ширина 1.4240), сырой стек 0.916302; smoke-solve валиден, включая неизвестную модель; снимок 175 МиБ.",
+      "parents": [
+        "e5-stack-affi"
+      ],
+      "created_at": "2026-12-01T15:52:02.548699+00:00",
+      "digest": "e0500e1e9febcb83cbe6d7e421b06322914ff7678e50ebeb914b3c0d78e31408",
+      "resources": {
+        "seconds": 900.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 15,
+      "id": "e14-e2b-cal5",
+      "hypothesis": "Плотно-текстовая ветка e2 имеет более широкое распределение прогноза, поэтому пять предсказанных квинтилей дадут более точную аффинную поправку интервала, чем три терциля: локальная проба 0.891262 против 0.89639. Модель и признаки не меняются. Опровержение — public хуже e2b 0.852117.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 и public 0.85720 как уровень сравнения; diff: снимок e2b (исправленный словарь) с калибровкой по пяти квинтилям вместо трёх терцилей; честная family-CV 0.891262 (MAE 0.461937, покрытие 0.7969, ширина 1.4288), сырые тройки 0.937102; smoke-solve валиден; снимок 158 МиБ.",
+      "parents": [
+        "e2b-dense-text-lgb"
+      ],
+      "created_at": "2026-12-01T16:30:45.153744+00:00",
+      "digest": "654adf0f84265ae9fbced997e1cc585f13724c835eb05fd1165156bf27f05848",
+      "resources": {
+        "seconds": 600.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 16,
+      "id": "e15-e2e9-stack",
+      "hypothesis": "Плотная текстовая ветка e2b и семантико-лексическая ветка e9 ошибаются на разных источниках и режимах длины; выученные по источнику и уровню прогноза веса-симплекс плюс аффинная калибровка должны дать механизм лучше одиночных веток и отличный по ошибкам от e10.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: combines the dense PCA64+TF-IDF-SVD100 kNN branch with the corrected semantic+lexical-kNN branch, fits source-by-prediction-tercile simplex weights by median quantile regression on OOF rows, then calibrates the mixed triple affinely by source and prediction tercile.",
+      "parents": [
+        "e2b-dense-text-lgb",
+        "e9-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T17:16:33.397924+00:00",
+      "digest": "4617dbdec5bf2b269e68e51583cbb4dc5c25d1897b18f220a2356252fe132832",
+      "resources": {
+        "seconds": 2400.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 17,
+      "id": "e16-e4e9-stack",
+      "hypothesis": "Совместные разбиения e4 по всем признакам и распределение семантико-лексической окрестности e9 дают разные ошибки; выученные по источнику и уровню прогноза веса должны улучшить как точечный прогноз, так и интервалы.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: stacks the all-feature e4 triple and corrected semantic+lexical e9 triple with source-by-prediction-tercile simplex weights and affine interval calibration.",
+      "parents": [
+        "e4-allfeat-lgb",
+        "e9-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T18:04:39.710000+00:00",
+      "digest": "3c4e5e9d64f1e75795e5877cf0e7903db5038ede9075fe5ade5b8619ae578ce7",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 18,
+      "id": "e17-e2e4e9-stack",
+      "hypothesis": "Три ветки с плотной семантикой, совместными разбиениями и семантико-лексической окрестностью покрывают разные режимы; выученные по источникам веса снизят ошибки без единой фиксированной смеси.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: adds the e4 all-feature triple to the e2b+e9 stack and fits source-by-prediction-tercile simplex weights plus affine interval calibration over all three triples.",
+      "parents": [
+        "e2b-dense-text-lgb",
+        "e4-allfeat-lgb",
+        "e9-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T18:05:07.751705+00:00",
+      "digest": "2f302115fee54c7e1feca82ce5194e3f843a8250bcd590bd0beb99d23e6e4ed8",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 19,
+      "id": "e18-e1e4e9-stack",
+      "hypothesis": "Богатое описание формы семантической окрестности e1, совместный all-feature бустер e4 и семантико-лексическая ветка e9 взаимно исправляют ошибки; источник-специфичный стек должен дать лучший честный CV и устойчивые интервалы.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, d4-knnfeat-lgb@98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: stacks e1 rich-kNN, e4 all-feature and e9 semantic+lexical triples with source-by-prediction-tercile simplex weights and affine interval calibration.",
+      "parents": [
+        "e1-richknn-lgb",
+        "e4-allfeat-lgb",
+        "e9-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T18:05:48.251037+00:00",
+      "digest": "0f5f51625cd934ee389f624fc8b08ab8655a8fe60b4e6cd5a231cd0e6347a773",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 20,
+      "id": "e19-e4e9knn-stack",
+      "hypothesis": "Прямой контрольный kNN-сигнал сохраняет локальную информацию, которую бустеры экстраполируют хуже; малый источник-специфичный вес kNN в стеке e4+e9 должен исправить хвостовые строки, не ухудшая основную массу.",
+      "change": "origin: c1-derived; c1_sources: d5-srckernel-lgb@72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8, b3-lgbm-lsa@0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6; c1_measurements: d5 family-CV 0.89194 and public 0.85720 as comparison level; diff: stacks the e4 and e9 triples with the control source-kernel kNN triple and fits source-by-prediction-tercile weights plus affine interval calibration.",
+      "parents": [
+        "e4-allfeat-lgb",
+        "e9-lexknn-lgb"
+      ],
+      "created_at": "2026-12-01T18:06:48.493058+00:00",
+      "digest": "b4c06b7ec1c9120c7016c8ea55589865720553dd0e528172c23e2cdbb8248153",
+      "resources": {
+        "seconds": 2700.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m-e1-train",
+      "candidate_id": "e1-richknn-lgb",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-12-01T03:08:23.953368+00:00",
+      "finished_at": "2026-12-01T03:16:19.135224+00:00",
+      "elapsed_seconds": 475.181856,
+      "solver": {
+        "seconds": 429.452829853999,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 0.939900273,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 2
+    },
+    {
+      "id": "m-e1-public",
+      "candidate_id": "e1-richknn-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8610864897699084,
+      "error": null,
+      "started_at": "2026-12-01T03:33:09.016148+00:00",
+      "finished_at": "2026-12-01T04:12:28.124882+00:00",
+      "elapsed_seconds": 2359.108734,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-e2b-train",
+      "candidate_id": "e2b-dense-text-lgb",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-12-01T04:23:52.646129+00:00",
+      "finished_at": "2026-12-01T04:52:44.067559+00:00",
+      "elapsed_seconds": 1731.42143,
+      "solver": {
+        "seconds": 1666.5271638749946,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 6.902002826,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 5
+    },
+    {
+      "id": "m-e2b-public",
+      "candidate_id": "e2b-dense-text-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8521170143619741,
+      "error": null,
+      "started_at": "2026-12-01T04:17:52.105433+00:00",
+      "finished_at": "2026-12-01T05:28:51.008399+00:00",
+      "elapsed_seconds": 4258.902966,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 5
+    },
+    {
+      "id": "m-e2-public",
+      "candidate_id": "e2-dense-text-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-12-01T04:13:49.873858+00:00",
+      "finished_at": "2026-12-01T05:28:51.187850+00:00",
+      "elapsed_seconds": 4501.313992,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 5
+    },
+    {
+      "id": "m-e1-train-r2",
+      "candidate_id": "e1-richknn-lgb",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "failed",
+      "score": null,
+      "error": "service_restart_orphaned",
+      "started_at": "2026-12-01T03:33:33.847744+00:00",
+      "finished_at": "2026-12-01T05:34:12.768095+00:00",
+      "elapsed_seconds": 7238.920351,
+      "solver": {
+        "seconds": 0.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 0.0,
+        "tokens_complete": false,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 5
+    },
+    {
+      "id": "m-e3-public",
+      "candidate_id": "e3-hetero-blend",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-12-01T05:43:23.704761+00:00",
+      "finished_at": "2026-12-01T10:55:56.098261+00:00",
+      "elapsed_seconds": 18752.3935,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 5
+    },
+    {
+      "id": "m-e5-public",
+      "candidate_id": "e5-stack-affi",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8410599524246982,
+      "error": null,
+      "started_at": "2026-12-01T13:05:21.392947+00:00",
+      "finished_at": "2026-12-01T14:31:44.395087+00:00",
+      "elapsed_seconds": 5183.00214,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-e6-public",
+      "candidate_id": "e6-lexknn-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 1.715175151566109,
+      "error": null,
+      "started_at": "2026-12-01T13:02:28.541916+00:00",
+      "finished_at": "2026-12-01T14:37:55.614974+00:00",
+      "elapsed_seconds": 5727.073058,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-e4-public",
+      "candidate_id": "e4-allfeat-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8470137586599902,
+      "error": null,
+      "started_at": "2026-12-01T13:27:29.686452+00:00",
+      "finished_at": "2026-12-01T15:45:02.344741+00:00",
+      "elapsed_seconds": 8252.658289,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 13
+    },
+    {
+      "id": "m-e9-public",
+      "candidate_id": "e9-lexknn-lgb",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.838797764012359,
+      "error": null,
+      "started_at": "2026-12-01T14:53:29.883899+00:00",
+      "finished_at": "2026-12-01T16:23:33.710066+00:00",
+      "elapsed_seconds": 5403.826167,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 14
+    },
+    {
+      "id": "m-e11-public",
+      "candidate_id": "e11-stack2-affi",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-12-01T16:24:14.081959+00:00",
+      "finished_at": "2026-12-01T17:05:49.528940+00:00",
+      "elapsed_seconds": 2495.446981,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 15
+    },
+    {
+      "id": "m-e10-public",
+      "candidate_id": "e10-blende1e6-affi",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8358687972365985,
+      "error": null,
+      "started_at": "2026-12-01T15:45:33.869414+00:00",
+      "finished_at": "2026-12-01T17:08:13.196835+00:00",
+      "elapsed_seconds": 4959.327421,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 15
+    },
+    {
+      "id": "m-e15-public",
+      "candidate_id": "e15-e2e9-stack",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8344906500369645,
+      "error": null,
+      "started_at": "2026-12-01T17:17:52.374856+00:00",
+      "finished_at": "2026-12-01T18:48:43.604369+00:00",
+      "elapsed_seconds": 5451.229513,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 20
+    },
+    {
+      "id": "m-e13-public",
+      "candidate_id": "e13-lite-stack",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8433968429040966,
+      "error": null,
+      "started_at": "2026-12-01T17:19:20.994235+00:00",
+      "finished_at": "2026-12-01T18:50:32.483344+00:00",
+      "elapsed_seconds": 5471.489109,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 20
+    },
+    {
+      "id": "m-e16-public",
+      "candidate_id": "e16-e4e9-stack",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8355841923548903,
+      "error": null,
+      "started_at": "2026-12-01T18:50:44.610308+00:00",
+      "finished_at": "2026-12-01T20:38:19.929282+00:00",
+      "elapsed_seconds": 6455.318974,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 20
+    },
+    {
+      "id": "m-e18-public",
+      "candidate_id": "e18-e1e4e9-stack",
+      "split": "public",
+      "subset_id": "public-all (все 60 батчей)",
+      "state": "succeeded",
+      "score": 0.8349468927659168,
+      "error": null,
+      "started_at": "2026-12-01T18:49:15.388768+00:00",
+      "finished_at": "2026-12-01T20:38:38.427888+00:00",
+      "elapsed_seconds": 6563.03912,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 20
+    }
+  ]
+}

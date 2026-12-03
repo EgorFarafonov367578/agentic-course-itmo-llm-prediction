@@ -1,0 +1,43 @@
+{
+  "_comment": "Честный family-CV на train (5 фолдов, fold = sha256('ar09-c1-cv:' + family) % 5), после калибровки интервалов; raw — до калибровки. Перенесено из досок кампаний: case/campaigns/c1/board и case/campaigns/c2/board. Контроль d5 в c2 — то же решение, что №15 в c1.",
+  "oracle": {"cv": 0.2867},
+  "c1": {
+    "s01-baseline": {"cv": 1.5094},
+    "b1-modelquantiles": {"cv": 1.4767},
+    "b2-srcquantiles": {"cv": 1.2095},
+    "c1-knn-minilm": {"cv": 1.0186},
+    "c2-knn-e5": {"cv": 0.9961},
+    "b3-lgbm-lsa": {"cv": 0.9917, "raw": 1.0310},
+    "b4-srclambda": {"cv": 0.9818, "raw": 1.0312},
+    "c3-knn-e5len": {"cv": 0.97539, "raw": 0.97706},
+    "c4-knn-ens3len": {"cv": 0.95273, "raw": 0.95788},
+    "b5-lgbens": {"cv": 0.9699, "raw": 1.0274},
+    "d1-knn-lambda": {"cv": 0.94382, "raw": 0.95788},
+    "d2-knn-lgb-blend": {"cv": 0.91465},
+    "d3-knn2-lgb-blend": {"cv": 0.91583, "raw": 0.92786},
+    "d4-knnfeat-lgb": {"cv": 0.89732, "raw": 0.91641},
+    "d5-srckernel-lgb": {"cv": 0.89194, "raw": 0.90812}
+  },
+  "c2": {
+    "d5-srckernel-lgb": {"cv": 0.89194, "raw": 0.90812},
+    "e1-richknn-lgb": {"cv": 0.89944, "raw": 0.920701},
+    "e2-dense-text-lgb": {"cv": 0.89639, "raw": 0.937102},
+    "e2b-dense-text-lgb": {"cv": 0.89639, "raw": 0.937102},
+    "e3-hetero-blend": {"cv": 0.88354, "raw": 0.91495},
+    "e4-allfeat-lgb": {"cv": 0.88718, "raw": 0.93319},
+    "e5-stack-affi": {"cv": 0.87966, "raw": 0.91815},
+    "e6-lexknn-lgb": {"cv": 0.88055, "raw": 0.92535},
+    "e7-blende1e6-affi": {"cv": 0.874643, "raw": 0.906425},
+    "e8-stack2-affi": {"cv": 0.873655, "raw": 0.910680},
+    "e9-lexknn-lgb": {"cv": 0.880549, "raw": 0.92535},
+    "e10-blende1e6-affi": {"cv": 0.874643, "raw": 0.906425},
+    "e11-stack2-affi": {"cv": 0.873655, "raw": 0.910680},
+    "e13-lite-stack": {"cv": 0.881151, "raw": 0.916302},
+    "e14-e2b-cal5": {"cv": 0.891262, "raw": 0.937102},
+    "e15-e2e9-stack": {"cv": 0.877284, "raw": 0.921336},
+    "e16-e4e9-stack": {"cv": 0.876747, "raw": 0.920889},
+    "e17-e2e4e9-stack": {"cv": 0.876594, "raw": 0.920532},
+    "e18-e1e4e9-stack": {"cv": 0.873453, "raw": 0.912608},
+    "e19-e4e9knn-stack": {"cv": 0.876639, "raw": 0.914850}
+  }
+}

@@ -1,0 +1,629 @@
+{
+  "journal_path": "/home/egor/arena-ar09-c1/search/search.sqlite3",
+  "journal_sha256": "3edf0f97ab407625c696cb7f8a03bee742009a57121045aecc59c88415c86d7a",
+  "journal_bytes": 1516814336,
+  "max_solutions": 40,
+  "stopped_at": "2026-11-25T15:37:01.685888+00:00",
+  "stop_reason": "Решение человека: команда пользователя в чате поискового запуска 25.11.2026 — «Давай останавливать компанию. Следующие направления изучим в следующей компании». Лимит 40 не исчерпан (15 предложений); остановка досрочная.",
+  "finalization": {
+    "batch_digest": "abb0368783b8f19e03c48aee5e49c6040a327d28159d6490558a947385a5871e",
+    "finalized_at": "2026-11-25T15:39:45.976398+00:00"
+  },
+  "candidates": [
+    {
+      "proposal": 1,
+      "id": "s01-baseline",
+      "hypothesis": "Глобальные взвешенные квантили 0.1/0.5/0.9 длины ответа по train — оптимальная константа без признаков; нижняя планка кампании (ориентир: score на train 1.509, MAE на public 0.743)",
+      "change": "Регистрация baseline из ways/baseline, посчитанного подготовкой (fit.py), как решения №1; изменений относительно снимка подготовки нет",
+      "parents": [],
+      "created_at": "2026-11-18T20:09:51.086199+00:00",
+      "digest": "9fbdf59a07ceb1ad0c2e4cb01ce3e374987031e169b85d1f6c37076ec4e8eee2",
+      "resources": {
+        "seconds": 5.0,
+        "tokens_complete": true,
+        "total_tokens": 0
+      }
+    },
+    {
+      "proposal": 2,
+      "id": "b1-modelquantiles",
+      "hypothesis": "Сами модели (R2≈0.006 медианы) дают малый, но устойчивый сдвиг: взвешенные квантили 0.1/0.5/0.9 по 13 моделям вместо глобальных улучшат CV-скор с 1.5094 до ~1.477",
+      "change": "Таблица квантилей по модели + глобальный fallback в params.json; solve.py отдаёт квантили модели строки",
+      "parents": [
+        "s01-baseline"
+      ],
+      "created_at": "2026-11-18T20:59:22.520611+00:00",
+      "digest": "452e375cdd4e164b0533768013a16c76e2dd015141e577fb4542c70ac518ad57",
+      "resources": {
+        "seconds": 2400.0,
+        "tokens_complete": false,
+        "total_tokens": 170000
+      }
+    },
+    {
+      "proposal": 3,
+      "id": "b2-srcquantiles",
+      "hypothesis": "Источник объясняет 14% дисперсии медианы (пара модель×источник 25.5%); классификатор источника по тексту (TF-IDF+LR, CV accuracy 0.909) даст квантили (модель×источник) с CV-скор ~1.21 против 1.477 у b1",
+      "change": "Классификатор источника TF-IDF (1-2-граммы) + L2 LR (C=10), экспорт в чистые массивы source_lr.json (runtime без sklearn); таблицы квантилей (модель×источник)/модель/глобаль в quantiles.json",
+      "parents": [
+        "b1-modelquantiles"
+      ],
+      "created_at": "2026-11-18T21:20:06.441612+00:00",
+      "digest": "33cf14d3547b2ef339318d1e9a305fc8dcce87b0217adc68d2e9ee37ce10150c",
+      "resources": {
+        "seconds": 5400.0,
+        "tokens_complete": false,
+        "total_tokens": 330000
+      }
+    },
+    {
+      "proposal": 4,
+      "id": "c1-knn-minilm",
+      "hypothesis": "kNN по эмбеддингам all-MiniLM-L6-v2: для строки ищем k=50 ближайших train-запросов с ответами той же модели, взвешенные квантили 0.1/0.5/0.9 объединения их ответов (ядро exp((s-smax)/0.10) по косинусной близости); похожесть запроса предсказывает распределение длины лучше глобальных/модельных квантилей",
+      "change": "первый кандидат направления C: solve/fit/selftest/README + артефакты (emb.npy 6875x384 f16, pairs.npz, params.json); выбор k/ядра по family-CV (1.0186 против 1.5089 baseline, 1.4767 per-model, оракул 0.2866)",
+      "parents": [],
+      "created_at": "2026-11-18T21:24:43.038537+00:00",
+      "digest": "27a377fb6155b892afcb0a61a5c816707a7a0f93bc57cbc5954779c54e0908e6",
+      "resources": {
+        "seconds": 4500.0,
+        "tokens_complete": false,
+        "total_tokens": 350000
+      }
+    },
+    {
+      "proposal": 5,
+      "id": "c2-knn-e5",
+      "hypothesis": "Замена эмбеддинга all-MiniLM-L6-v2 на multilingual-e5-small (префикс \"query: \", лучший одиночный по CV: 0.9983 против 1.0186) плюс калибровка верхней границы интервала (a_lo=1.0, a_hi=0.9 в log1p) улучшают квантильный kNN: CV по семействам 0.9961 против 1.0186 у c1",
+      "change": "solve.py/fit.py: модель эмбеддинга multilingual-e5-small из образа runner (префикс query:, max_seq 512), k 50→20, ядро exp10/pooled, добавлена калибровка интервала вокруг pred; артефакты emb.npy (6875x384 fp16) + pairs.npz + params.json пересчитаны fit.py из train. Ансамбль трёх моделей (CV 0.9850) собран в c2-knn-ens3, но НЕ предложен: solve 160–212 с на худших батчах при лимите 120 с (замер при нагрузке хоста; подробности в findings).",
+      "parents": [
+        "c1-knn-minilm"
+      ],
+      "created_at": "2026-11-19T13:42:09.046854+00:00",
+      "digest": "35a74710501e4954f727df4316213c180b3a9cc009ed6794980dda61b511edfb",
+      "resources": {
+        "seconds": 4300.0,
+        "tokens_complete": false,
+        "total_tokens": 120000
+      }
+    },
+    {
+      "proposal": 6,
+      "id": "b3-lgbm-lsa",
+      "hypothesis": "Условные квантили по признакам строки вместо групповых таблиц b2: LightGBM quantile 0.1/0.5/0.9 в log1p на 70 признаках + 100 SVD-компонентах TF-IDF + OOF-вероятностях источника, сортировка тройки и λ-калибровка ширины (1.55/1.40) на OOF; ожидание family-CV 0.9917 против 1.2095 у b2, механизм — учёт дисперсии строки (LSA-похожесть формулировок), а не только группы модель×источник",
+      "change": "Новый решатель b3-lgbm-lsa (каталог ways/b3-lgbm-lsa): solve.py — чистый numpy/scipy+lightgbm рантайм (TF-IDF/softmax/SVD из массивов, runtime.py), fit.py полного пересчёта из train (кросс-фит источника по family-фолдам, честный внутренний 5-fold CV, λ на OOF, финальные бустеры на всём train, seed 17), README, selftest, артефакты ~130 МБ",
+      "parents": [
+        "b2-srcquantiles"
+      ],
+      "created_at": "2026-11-19T13:43:56.269682+00:00",
+      "digest": "0a6b7d9e928100809cdb398af43c2f9796584af692ebbe2524bd5e57a48e9da6",
+      "resources": {
+        "seconds": 20000.0,
+        "tokens_complete": false,
+        "total_tokens": 350000
+      }
+    },
+    {
+      "proposal": 7,
+      "id": "b4-srclambda",
+      "hypothesis": "Оптимальная ширина интервала зависит от источника (кодовые λ≈1.05–1.45, чатовые ≈1.5–2.4) и терциля предсказанной длины; замена глобальной пары λ мягкой смесью λ(x)=Σ p_s(x)λ[s,b(x)] по вероятностям источника и терцилям снижает честный family-CV 0.9917 → 0.9815–0.9818 без переобучения бустеров",
+      "change": "b4-srclambda: та же регрессия b3 (признаки, SVD100, LightGBM quantile, seed 17), калибровка интервалов заменена на таблицы λ 7 источников × 3 терциля × 2 стороны + границы терцилей; fit.py честно оценивает схему покфолдно и пишет продакшн-таблицы в params.json; solve.py применяет мягкую смесь по вероятностям источника",
+      "parents": [
+        "b3-lgbm-lsa"
+      ],
+      "created_at": "2026-11-19T14:37:48.020349+00:00",
+      "digest": "7ff4dcbe598cba9ee6da4a7ab5485780ee3b600506ee397713ab4933534c9690",
+      "resources": {
+        "seconds": 9000.0,
+        "tokens_complete": false,
+        "total_tokens": 150000
+      }
+    },
+    {
+      "proposal": 8,
+      "id": "c3-knn-e5len",
+      "hypothesis": "Ядро длины запроса: среди семантически похожих соседей вес × exp(−|Δlog1p(input_tokens)|/0.5) — длина ответа коррелирует с длиной промпта, косинус этого не видит. CV e5@256 k=30: 0.97706 raw → 0.97539 с калибровкой (лучший CV кампании; c2 0.9961, b3 0.9917)",
+      "change": "solve.py/fit.py: множитель длины в ядре (tau_len 0.5; input_tokens строки против input_tokens пары соседа из train), k 20→30, max_seq 512→256 — тайминг-страховка после таймаута замера c2 при загруженном хосте (121 с), калибровка a_lo 0.95/a_hi 0.9; pairs.npz расширен массивом ptok (input_tokens пар)",
+      "parents": [
+        "c2-knn-e5"
+      ],
+      "created_at": "2026-11-19T15:12:56.129167+00:00",
+      "digest": "cab56916c9814f52bad81a3763a7e46322e0e5de41ab490361ef31f377582c52",
+      "resources": {
+        "seconds": 1500.0,
+        "tokens_complete": false,
+        "total_tokens": 60000
+      }
+    },
+    {
+      "proposal": 9,
+      "id": "c4-knn-ens3len",
+      "hypothesis": "Ансамбль и ядро длины независимы и складываются: MiniLM+bge+e5 @256 (косинус = среднее трёх) + множитель exp(−|Δlog input_tokens|/0.5), k=50, calib 0.9/0.9 → CV 0.95273 — лучший результат кампании (c3 0.97539, b3 0.9917)",
+      "change": "solve.py/fit.py: объединение c3 (ядро длины, ptok) и 3-way ансамбля @256 (мульти-модельное кодирование, конкатенация /sqrt(3)); k=50. Замер train НЕ отправлялся: тайминг 102–108 с при нагрузке 8–9, таймаут при множителе ≥2.4 — требуется скоординированное quiet-window (запрос оркестратору в findings).",
+      "parents": [
+        "c3-knn-e5len"
+      ],
+      "created_at": "2026-11-19T18:45:44.189011+00:00",
+      "digest": "68acde315690227cf6d1dea943e6327f39d7633b2247d787cff11793b4da5abb",
+      "resources": {
+        "seconds": 2400.0,
+        "tokens_complete": false,
+        "total_tokens": 40000
+      }
+    },
+    {
+      "proposal": 10,
+      "id": "b5-lgbens",
+      "hypothesis": "Усреднение трёх конфигураций LightGBM quantile (SVD100/400r, SVD100/800r-lr.03, SVD200/400r) уменьшает и смещение медианы, и пинболь-часть метрики; эффект стекуется с пер-источниковой λ: честный family-CV 0.9818 → 0.9699–0.9705 при том же типе калибровки",
+      "change": "b5-lgbens: регрессия заменена ансамблем 9 бустеров (3 конфигурации × 3 квантиля, тройки усредняются до сортировки), два набора SVD-компонент (100/200); λ-калибровка и признаки как у b4; fit.py честно оценивает схему покфолдно (internal CV raw 1.0274 → calibrated 0.9699) и пишет продакшн-таблицы",
+      "parents": [
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-19T18:59:54.643006+00:00",
+      "digest": "d4a71fa5fee873e646783d383859ef5d98cfa8b5462b1841ede3dda7632e78e0",
+      "resources": {
+        "seconds": 15000.0,
+        "tokens_complete": false,
+        "total_tokens": 120000
+      }
+    },
+    {
+      "proposal": 11,
+      "id": "d1-knn-lambda",
+      "hypothesis": "Пер-источниковая λ-калибровка (источник × терциль pred, мягкая смесь по TF-IDF+LR вероятностям) исправляет систематическое смещение ширины kNN-интервалов: условная ширина ответов различается по источникам (кодовые ~1.1-1.4, чатовые ~1.7-2.0) и длине ответа; ожидание −0.008…−0.010 к CV c4",
+      "change": "kNN-тройки c4-knn-ens3len (MiniLM+bge+e5 @256 + ядро длины, k=50) без изменений + пост-хок λ(x)=Σ p_s(x)·λ[s,b(x)] из b4-srclambda: классификатор источника TF-IDF+LR (vocab/idf/coef/intercept, чистый numpy), таблицы λ 7×3×2, честный family-CV 0.94382 против 0.95273 у c4; solve = c4 + TF-IDF+λ (~+2 с)",
+      "parents": [
+        "c4-knn-ens3len",
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-20T10:05:15.821317+00:00",
+      "digest": "e5baa15a8c8c6991c99d2762571fddeb401cc5baf0a5c6892306e8dfef0649f8",
+      "resources": {
+        "seconds": 9000.0,
+        "tokens_complete": false,
+        "total_tokens": 2000000
+      }
+    },
+    {
+      "proposal": 12,
+      "id": "d2-knn-lgb-blend",
+      "hypothesis": "kNN (семантика соседей + ядро длины) и LGB (признаки+LSA) имеют декоррелированные ошибки (MAE 0.488/0.505); линейная смесь троек в log1p (w_knn=0.6) снижает и MAE (0.476), и пинболь-часть; src×bucket λ добирает условную ширину",
+      "change": "Смесь 0.6·kNN-c4 (3 эмбеддинга @256) + 0.4·LGB-b3 (70 признаков+SVD100+источник) + λ-обёртка b4; честный family-CV 0.91465 (raw blend 0.92670); solve = эмбеддинги + kNN + TF-IDF/SVD/LGB + λ; dedicated-тайминг худший 64.4 с (train-0017, двойной замер)",
+      "parents": [
+        "c4-knn-ens3len",
+        "b3-lgbm-lsa",
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-20T12:04:19.445333+00:00",
+      "digest": "0a60e99f6e51eaf56953a03837a1ea9108d5cf17bf9c8270629795535b81ec7d",
+      "resources": {
+        "seconds": 11000.0,
+        "tokens_complete": false,
+        "total_tokens": 600000
+      }
+    },
+    {
+      "proposal": 13,
+      "id": "d3-knn2-lgb-blend",
+      "hypothesis": "3-way kNN даёт лишь +0.0022 raw к 2-way (0.95788/0.96011), в блендинге с LGB разница +0.001; исключение одной модели эмбеддингов (MiniLM) выводит dedicated-тайминг в предел финалиста ≤60 с при CV 0.91583",
+      "change": "Как d2, но kNN-ветка на 2 эмбеддингах (bge+e5 @256, w_knn=0.55); честный family-CV 0.91583 (kNN raw 0.96011, blend raw 0.92786); dedicated-тайминг худший 55.0 с (train-0017, двойной замер) — безопасный по таймингу флагман D; пакет ~165 МБ",
+      "parents": [
+        "c4-knn-ens3len",
+        "b3-lgbm-lsa",
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-20T12:04:30.574380+00:00",
+      "digest": "7ddd187e37579f9d2c288222e5dd2593563d20689fed691d66a3c08d484054c2",
+      "resources": {
+        "seconds": 8000.0,
+        "tokens_complete": false,
+        "total_tokens": 400000
+      }
+    },
+    {
+      "proposal": 14,
+      "id": "d4-knnfeat-lgb",
+      "hypothesis": "kNN-тройки соседей (lo/pred/hi), s_max, mean|Δlog1p(input_tokens)| и mean weight как 6 ПРИЗНАКОВ в LightGBM b3, а не только ветка бленда: бустер комбинирует семантику соседей с признаками строки нелинейно; ожидаемый эффект к d3 CV 0.91583 — −0.015…−0.020 (медиана LGB 0.505 → 0.463); опровержение — честный family-CV хуже 0.9108",
+      "change": "В матрицу LGB (70 базовых + src + model_code + SVD100) добавлены 6 kNN-признаков из OOF чужих фолдов (2-way bge+e5 @256, k=50, ядро exp10 × длина 0.5 — как у d3); бленд с сырыми kNN-тройками w=0.20 (сетка 0.10–0.45); λ «источник×терциль» как у d3. fit.py 3899 с: честный family-CV 0.89732 (raw 0.91641; MAE 0.46329, cov 0.783, width 1.440); kNN raw 0.96011; LGB+kNNfeats raw 0.93957; dedicated-тайминг худший 50.3 с (train-0007, двойной замер, 4 потока); selftest зелёный; пакет 157 МБ",
+      "parents": [
+        "d3-knn2-lgb-blend",
+        "b3-lgbm-lsa",
+        "c4-knn-ens3len",
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-24T18:38:02.111797+00:00",
+      "digest": "98967724929f64be136908b5d57614173fdbf438dd9764b5fc86a94e9c6a70f5",
+      "resources": {
+        "seconds": 13800.0,
+        "tokens_complete": false,
+        "total_tokens": 200000
+      }
+    },
+    {
+      "proposal": 15,
+      "id": "d5-srckernel-lgb",
+      "hypothesis": "Чатовые источники (Alpaca/ShareGPT/Dolly — 54% строк, ~70% ошибки d4) семантически однородны, их kNN-окрестности замусорены чужими источниками с другими профилями длины; ядро источника w *= match^0.4 (match = p(src строки == src соседя), LR-вероятности × истинные источники train) очищает пул соседей; ожидание −0.005…−0.006 к d4 CV 0.89732; опровержение — честный family-CV хуже 0.8923",
+      "change": "Как d4-knnfeat-lgb, но kNN-вес соседя (и в признаках, и в бленд-ветке) домножается на match^0.4; pairs.npz дополнен psrc; бленд w=0.25. fit.py 4620 с: честный family-CV 0.89194 (raw blend 0.90812; MAE 0.46129, cov 0.784, width 1.446); kNN+src-kernel raw 0.93688; LGB+srcKNNfeats raw 0.93671; dedicated-тайминг худший 52.1 с (train-0017, двойной замер, 4 потока); selftest зелёный; пакет 157 МБ",
+      "parents": [
+        "d4-knnfeat-lgb",
+        "d3-knn2-lgb-blend",
+        "b3-lgbm-lsa",
+        "c4-knn-ens3len",
+        "b4-srclambda"
+      ],
+      "created_at": "2026-11-25T14:39:53.346576+00:00",
+      "digest": "72d849ce3fa0a5c0b533f9112446a5880a96c77ad2ea0d59c1589336a9f4d2d8",
+      "resources": {
+        "seconds": 21600.0,
+        "tokens_complete": false,
+        "total_tokens": 150000
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "m-s01-baseline-public",
+      "candidate_id": "s01-baseline",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 1.4792295985120796,
+      "error": null,
+      "started_at": "2026-11-18T20:38:32.518565+00:00",
+      "finished_at": "2026-11-18T20:49:16.818473+00:00",
+      "elapsed_seconds": 644.299908,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 1
+    },
+    {
+      "id": "m01-s01-train",
+      "candidate_id": "s01-baseline",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 1.5089401862039378,
+      "error": null,
+      "started_at": "2026-11-18T20:12:29.731416+00:00",
+      "finished_at": "2026-11-18T21:34:52.032085+00:00",
+      "elapsed_seconds": 4942.300669,
+      "solver": {
+        "seconds": 316.9567257879962,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 1207.717876675,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-b2-srcquantiles-public",
+      "candidate_id": "b2-srcquantiles",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 1.196767260692331,
+      "error": null,
+      "started_at": "2026-11-18T21:36:47.451949+00:00",
+      "finished_at": "2026-11-18T21:40:10.659891+00:00",
+      "elapsed_seconds": 203.207942,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-b1-train",
+      "candidate_id": "b1-modelquantiles",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 1.4760198763488028,
+      "error": null,
+      "started_at": "2026-11-18T20:59:30.192359+00:00",
+      "finished_at": "2026-11-18T21:52:01.619165+00:00",
+      "elapsed_seconds": 3151.426806,
+      "solver": {
+        "seconds": 391.061954167968,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 724.911152665,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-b2-train",
+      "candidate_id": "b2-srcquantiles",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 1.1966631792541975,
+      "error": null,
+      "started_at": "2026-11-18T21:59:47.796554+00:00",
+      "finished_at": "2026-11-18T23:05:23.466562+00:00",
+      "elapsed_seconds": 3935.670008,
+      "solver": {
+        "seconds": 648.0744582680072,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 892.912360738,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-c1-train",
+      "candidate_id": "c1-knn-minilm",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 0.32088692539443187,
+      "error": null,
+      "started_at": "2026-11-18T21:59:42.928348+00:00",
+      "finished_at": "2026-11-19T00:34:40.982974+00:00",
+      "elapsed_seconds": 9298.054626,
+      "solver": {
+        "seconds": 6635.405962159974,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 692.592295496,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-c1-knn-minilm-public",
+      "candidate_id": "c1-knn-minilm",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 1.0045775593432644,
+      "error": null,
+      "started_at": "2026-11-19T12:27:01.259306+00:00",
+      "finished_at": "2026-11-19T12:59:30.873296+00:00",
+      "elapsed_seconds": 1949.61399,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 4
+    },
+    {
+      "id": "m-c2-knn-e5-train",
+      "candidate_id": "c2-knn-e5",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-11-19T13:42:14.774234+00:00",
+      "finished_at": "2026-11-19T13:54:27.303657+00:00",
+      "elapsed_seconds": 732.529423,
+      "solver": {
+        "seconds": 714.5759986100002,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 5.056692528,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 6
+    },
+    {
+      "id": "m-b3-lgbm-lsa-train",
+      "candidate_id": "b3-lgbm-lsa",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 0.6814178921625175,
+      "error": null,
+      "started_at": "2026-11-19T13:44:09.575529+00:00",
+      "finished_at": "2026-11-19T14:41:41.084077+00:00",
+      "elapsed_seconds": 3451.508548,
+      "solver": {
+        "seconds": 921.0005852549957,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 637.853859682,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 7
+    },
+    {
+      "id": "m-b4-srclambda-train",
+      "candidate_id": "b4-srclambda",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 0.6838183285733166,
+      "error": null,
+      "started_at": "2026-11-19T14:38:13.503281+00:00",
+      "finished_at": "2026-11-19T15:30:54.200682+00:00",
+      "elapsed_seconds": 3160.697401,
+      "solver": {
+        "seconds": 804.589764489001,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 602.747649791,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 8
+    },
+    {
+      "id": "m-c3-knn-e5len-train",
+      "candidate_id": "c3-knn-e5len",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 0.6423140561476844,
+      "error": null,
+      "started_at": "2026-11-19T15:13:07.178095+00:00",
+      "finished_at": "2026-11-19T18:03:32.306742+00:00",
+      "elapsed_seconds": 10225.128647,
+      "solver": {
+        "seconds": 8254.783124990015,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 474.617609678,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 8
+    },
+    {
+      "id": "m-c3-knn-e5len-public",
+      "candidate_id": "c3-knn-e5len",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.9488950551382351,
+      "error": null,
+      "started_at": "2026-11-19T18:47:39.484075+00:00",
+      "finished_at": "2026-11-19T19:32:21.217647+00:00",
+      "elapsed_seconds": 2681.733572,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-b3-lgbm-lsa-public",
+      "candidate_id": "b3-lgbm-lsa",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.9695846519125643,
+      "error": null,
+      "started_at": "2026-11-19T19:32:21.666713+00:00",
+      "finished_at": "2026-11-19T19:40:20.608987+00:00",
+      "elapsed_seconds": 478.942274,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-b5-lgbens-train",
+      "candidate_id": "b5-lgbens",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "succeeded",
+      "score": 0.6746050333057649,
+      "error": null,
+      "started_at": "2026-11-19T19:00:12.796009+00:00",
+      "finished_at": "2026-11-19T19:58:34.527034+00:00",
+      "elapsed_seconds": 3501.731025,
+      "solver": {
+        "seconds": 927.0215723840047,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 655.103612503,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-b5-lgbens-public",
+      "candidate_id": "b5-lgbens",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.9503437145233699,
+      "error": null,
+      "started_at": "2026-11-19T20:03:24.886471+00:00",
+      "finished_at": "2026-11-19T20:09:44.565558+00:00",
+      "elapsed_seconds": 379.679087,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-c4-knn-ens3len-train",
+      "candidate_id": "c4-knn-ens3len",
+      "split": "train",
+      "subset_id": "15e79859c343c12fb2e7f3ea15fbcf79863465f800a18f80bc38c7008d125cc9",
+      "state": "failed",
+      "score": null,
+      "error": "evaluation_failed",
+      "started_at": "2026-11-19T20:03:09.077350+00:00",
+      "finished_at": "2026-11-19T20:29:31.166175+00:00",
+      "elapsed_seconds": 1582.088825,
+      "solver": {
+        "seconds": 1447.726725436005,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "judge": {
+        "seconds": 4.887560161,
+        "tokens_complete": true,
+        "total_tokens": 0
+      },
+      "proposal_count_at_finish": 10
+    },
+    {
+      "id": "m-d3-knn2-lgb-blend-public",
+      "candidate_id": "d3-knn2-lgb-blend",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.8888899751360779,
+      "error": null,
+      "started_at": "2026-11-20T12:05:23.839611+00:00",
+      "finished_at": "2026-11-24T15:01:17.971084+00:00",
+      "elapsed_seconds": 356154.131473,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 13
+    },
+    {
+      "id": "m-d4-knnfeat-lgb-public",
+      "candidate_id": "d4-knnfeat-lgb",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.8648068083289608,
+      "error": null,
+      "started_at": "2026-11-24T18:38:48.713769+00:00",
+      "finished_at": "2026-11-24T19:27:29.077437+00:00",
+      "elapsed_seconds": 2920.363668,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 14
+    },
+    {
+      "id": "m-d5-srckernel-lgb-public",
+      "candidate_id": "d5-srckernel-lgb",
+      "split": "public",
+      "subset_id": "public-all",
+      "state": "succeeded",
+      "score": 0.8571962946206566,
+      "error": null,
+      "started_at": "2026-11-25T14:40:27.181390+00:00",
+      "finished_at": "2026-11-25T15:33:19.049368+00:00",
+      "elapsed_seconds": 3171.867978,
+      "solver": null,
+      "judge": null,
+      "proposal_count_at_finish": 15
+    }
+  ]
+}

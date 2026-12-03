@@ -14,6 +14,21 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
+# Снимки кандидатов, скрипты исследователей и свидетельства кампаний перенесены из арены как есть:
+# их содержимое сверяется с журналом по digest, поэтому переформатировать их нельзя.
+extend-exclude = [
+    "case/ways",
+    "case/analysis",
+    "case/acceptance",
+    "case/harness",
+    "case/tools",
+    "case/campaigns",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Подписи на рисунках и тексты слайдов удобнее держать одной строкой
+"tools/make_figures.py" = ["E501"]
+"presentation/build_deck.py" = ["E501"]

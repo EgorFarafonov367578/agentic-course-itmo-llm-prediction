@@ -7,3 +7,6 @@ __pycache__/
 # сырые файлы CASTILLO и собранные split'ы восстанавливаются через case/dataset/generate.py
 case/dataset/raw/
 case/dataset/data/
+# окружение и лок файл для uv run --extra dev (тесты и ruff)
+.venv/
+uv.lock
