@@ -1,0 +1,15 @@
+модель: снимок e18-e1e4e9-stack · образ arena-ar09-runner:c1-20261104 · 1 строк(и) · 17.5 с
+id         input_tokens    pred  lo (10%)  hi (90%)   интервал
+row-1                30     361       164       623   [164; 623]
+input_tokens оценён по числу символов; для точного значения передайте --input-tokens.
+
+модель: снимок e18-e1e4e9-stack · образ arena-ar09-runner:c1-20261104 · 1 строк(и) · 13.3 с
+id         input_tokens    pred  lo (10%)  hi (90%)   интервал
+row-1                32      94        23       458   [23; 458]
+input_tokens оценён по числу символов; для точного значения передайте --input-tokens.
+
+модель: снимок e18-e1e4e9-stack · образ arena-ar09-runner:c1-20261104 · 1 строк(и) · 15.3 с
+id         input_tokens    pred  lo (10%)  hi (90%)   интервал
+row-1                10     329       127       607   [127; 607]
+input_tokens оценён по числу символов; для точного значения передайте --input-tokens.
+
