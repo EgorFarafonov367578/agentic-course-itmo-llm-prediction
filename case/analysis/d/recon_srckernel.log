@@ -1,0 +1,17 @@
+src-kernel kNN raw CV=0.93692 mae=0.47754 (13s)
+features: 76 (27s)
+fold 0: raw=0.8880 mae=0.4421 (274s)
+fold 1: raw=0.9540 mae=0.4689 (522s)
+fold 2: raw=0.9562 mae=0.4688 (765s)
+fold 3: raw=0.9417 mae=0.4642 (979s)
+fold 4: raw=0.9432 mae=0.4667 (1198s)
+LGB+srcKNNfeats raw CV=0.93624 mae=0.46199 (1199s)
+blend w=0.05: raw=0.92830 cal=0.89577
+blend w=0.10: raw=0.92161 cal=0.89377
+blend w=0.15: raw=0.91605 cal=0.89259
+blend w=0.20: raw=0.91148 cal=0.89193
+blend w=0.25: raw=0.90783 cal=0.89175
+blend w=0.30: raw=0.90505 cal=0.89211
+blend w=0.35: raw=0.90308 cal=0.89288
+blend w=0.40: raw=0.90186 cal=0.89397
+saved /home/egor/study/agents/project/arena-main-wt-d/cases/ar09/analysis/d/recon_srckernel.json (1233s)

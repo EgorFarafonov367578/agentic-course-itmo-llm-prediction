@@ -1,0 +1,29 @@
+[project]
+name = "ar09-runner"
+version = "1"
+description = "Окружение решателя AR-09 в образе runner: табличный стек и CPU-эмбеддинги"
+requires-python = "==3.12.*"
+dependencies = [
+    "catboost",
+    "lightgbm",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "sentence-transformers",
+    "torch",
+    "transformers",
+    "xgboost-cpu",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

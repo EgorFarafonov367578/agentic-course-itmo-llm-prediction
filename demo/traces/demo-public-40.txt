@@ -1,0 +1,21 @@
+сохранено в /tmp/ar09-demo: rows.json, reference.json, predictions-e18.json, predictions-baseline.json
+Демо: 40 случайных строк public (seed 1), снимок e18-e1e4e9-stack, 24.9 с
+                              score      MAE  покрытие   ширина
+baseline (квантили train)    1.4011   0.7089     0.805    2.565
+e18 (выращенная модель)      0.7918   0.4386     0.863    1.470
+
+модель                        истинные длины        e18: pred [lo; hi]     baseline [lo; hi]  запрос
+Phi-4-mini-instruct                   61–265             270 [53; 858]             [59; 779]  write me a joke about Jacob pereira selling 
+Qwen2.5-14B                          241–332            303 [109; 450]             [59; 779]  What are the primary features of a gravity h
+Ministral-8B-2410                    320–795             260 [77; 814]             [59; 779]  Pretend you are a project manager of a const
+Mixtral-8x7B-v0.1                    297–438            348 [193; 568]             [59; 779]  Why is film photography popular again?
+Qwen2.5-32B                            62–66             159 [29; 383]             [59; 779]  Given these paragraphs about Natural hydroge
+Llama-3.3-70B                       661–1129            631 [483; 833]             [59; 779]  Validate the structure and contents of a JSO
+Llama-3.2-1B                         257–438            272 [204; 476]             [59; 779]  You are an expert Python programmer, and her
+Llama-3.2-3B                        646–1034             268 [62; 673]             [59; 779]  Write a biography of Bill Gates
+Ministral-8B-2410                    378–815            584 [415; 797]             [59; 779]  Performs topic extraction from a collection 
+Qwen2.5-7B-1M                        466–774             208 [64; 781]             [59; 779]  Construct a vocab list for an AI-powered cha
+Llama-3.1-8B                           16–19              71 [15; 217]             [59; 779]  Given the paragraph about Independence Day, 
+Phi-4-mini-instruct                  342–524            404 [279; 640]             [59; 779]  You are an expert Python programmer, and her
+
+проверка метрикой: score e18 0.7918 против baseline 1.4011 → модель лучше

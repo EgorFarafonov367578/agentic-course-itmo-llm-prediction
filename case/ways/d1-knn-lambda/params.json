@@ -1,0 +1,255 @@
+{
+  "bucket_edges": [
+    5.655991810819852,
+    6.07993319509559
+  ],
+  "candidate": "d1-knn-lambda",
+  "classes": [
+    "Alpaca",
+    "Apps",
+    "BigCodeBench",
+    "DS1000",
+    "DollyDataset",
+    "Mbpp",
+    "ShareGPT"
+  ],
+  "classifier_cross_fit_accuracy": 0.9093577368665958,
+  "dim": 1152,
+  "emb_max_seq": {
+    "all-MiniLM-L6-v2": 256,
+    "bge-small-en-v1.5": 256,
+    "multilingual-e5-small": 256
+  },
+  "emb_models": [
+    "all-MiniLM-L6-v2",
+    "bge-small-en-v1.5",
+    "multilingual-e5-small"
+  ],
+  "emb_prefixes": {
+    "all-MiniLM-L6-v2": "",
+    "bge-small-en-v1.5": "",
+    "multilingual-e5-small": "query: "
+  },
+  "global_quantiles_tokens": [
+    59,
+    367,
+    779
+  ],
+  "internal_cv": {
+    "knn_raw": {
+      "coverage": 0.82717,
+      "mae": 0.48824,
+      "rows": 83813,
+      "score": 0.95788,
+      "width": 1.79513
+    },
+    "src_bucket_lambda_honest": {
+      "per_fold": {
+        "0": {
+          "coverage": 0.79164,
+          "mae": 0.47321,
+          "rows": 17146,
+          "score": 0.91659,
+          "width": 1.5596
+        },
+        "1": {
+          "coverage": 0.78334,
+          "mae": 0.49367,
+          "rows": 16326,
+          "score": 0.95756,
+          "width": 1.545
+        },
+        "2": {
+          "coverage": 0.78735,
+          "mae": 0.48991,
+          "rows": 16283,
+          "score": 0.94486,
+          "width": 1.52055
+        },
+        "3": {
+          "coverage": 0.77514,
+          "mae": 0.48971,
+          "rows": 17424,
+          "score": 0.95487,
+          "width": 1.50009
+        },
+        "4": {
+          "coverage": 0.78251,
+          "mae": 0.49524,
+          "rows": 16634,
+          "score": 0.94579,
+          "width": 1.54492
+        }
+      },
+      "total": {
+        "coverage": 0.78395,
+        "mae": 0.48824,
+        "rows": 83813,
+        "score": 0.94382,
+        "width": 1.53389
+      }
+    }
+  },
+  "k": 50,
+  "kernel_tau": 0.1,
+  "lam_hi_table": [
+    [
+      0.75,
+      0.95,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.05
+    ],
+    [
+      0.8,
+      1.0,
+      1.1
+    ],
+    [
+      0.85,
+      0.95,
+      0.95
+    ],
+    [
+      0.65,
+      0.8,
+      0.85
+    ],
+    [
+      0.95,
+      1.0,
+      0.975
+    ],
+    [
+      1.0,
+      1.2,
+      1.2
+    ]
+  ],
+  "lam_lo_table": [
+    [
+      0.95,
+      0.8,
+      0.7
+    ],
+    [
+      0.9,
+      0.95,
+      0.8
+    ],
+    [
+      0.85,
+      0.8,
+      0.8
+    ],
+    [
+      1.0,
+      1.05,
+      0.9
+    ],
+    [
+      1.05,
+      0.85,
+      0.65
+    ],
+    [
+      0.95,
+      0.85,
+      0.8999999999999999
+    ],
+    [
+      0.9,
+      0.65,
+      0.6
+    ]
+  ],
+  "model_quantiles_tokens": {
+    "Qwen/Qwen2.5-14B-Instruct": [
+      70,
+      390,
+      704
+    ],
+    "Qwen/Qwen2.5-32B-Instruct": [
+      70,
+      375,
+      672
+    ],
+    "Qwen/Qwen2.5-7B-Instruct-1M": [
+      54,
+      390,
+      825
+    ],
+    "google/gemma-3-12b-it": [
+      45,
+      246,
+      1566
+    ],
+    "google/gemma-3-4b-it": [
+      49,
+      271,
+      1195
+    ],
+    "meta-llama/Llama-3.1-8B-Instruct": [
+      59,
+      400,
+      716
+    ],
+    "meta-llama/Llama-3.2-1B-Instruct": [
+      56,
+      401,
+      714
+    ],
+    "meta-llama/Llama-3.2-3B-Instruct": [
+      35,
+      339,
+      670
+    ],
+    "meta-llama/Llama-3.3-70B-Instruct": [
+      66,
+      381,
+      718
+    ],
+    "microsoft/Phi-4-mini-instruct": [
+      63,
+      339,
+      717
+    ],
+    "mistralai/Ministral-8B-Instruct-2410": [
+      67,
+      445,
+      794
+    ],
+    "mistralai/Mistral-7B-Instruct-v0.3": [
+      90,
+      352,
+      673
+    ],
+    "mistralai/Mixtral-8x7B-Instruct-v0.1": [
+      84,
+      337,
+      699
+    ]
+  },
+  "models": [
+    "Qwen/Qwen2.5-14B-Instruct",
+    "Qwen/Qwen2.5-32B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct-1M",
+    "google/gemma-3-12b-it",
+    "google/gemma-3-4b-it",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.2-1B-Instruct",
+    "meta-llama/Llama-3.2-3B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "microsoft/Phi-4-mini-instruct",
+    "mistralai/Ministral-8B-Instruct-2410",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "mistralai/Mixtral-8x7B-Instruct-v0.1"
+  ],
+  "n_pairs": 83812,
+  "n_prompts": 6875,
+  "tau_len": 0.5,
+  "train_source": "/home/egor/study/agents/project/arena-main/cases/ar09/dataset/data/castillo.train.jsonl"
+}

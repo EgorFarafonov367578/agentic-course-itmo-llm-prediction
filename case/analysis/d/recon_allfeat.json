@@ -1,0 +1,25 @@
+{
+  "all_raw": {
+    "score": 1.1387,
+    "mae": 0.57312,
+    "coverage": 0.81953,
+    "width": 2.0692,
+    "rows": 83813
+  },
+  "lgb_allfeat_raw": {
+    "score": 0.94274,
+    "mae": 0.46483,
+    "coverage": 0.63504,
+    "width": 0.98722,
+    "rows": 83813
+  },
+  "blend_lambda": {
+    "score": 0.89876,
+    "mae": 0.46467,
+    "coverage": 0.78367,
+    "width": 1.44208,
+    "rows": 83813
+  },
+  "w_blend": 0.2,
+  "seconds": 1399.658541917801
+}

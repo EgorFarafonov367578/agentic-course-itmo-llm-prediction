@@ -1,0 +1,24 @@
+base features: 70, 38s
+fold 0 D1: done (622s)
+fold 0 D3: done (1302s)
+fold 0 E200: done (1891s)
+fold 1 D1: done (2378s)
+fold 1 D3: done (3026s)
+fold 1 E200: done (3560s)
+fold 2 D1: done (3967s)
+fold 2 D3: done (4724s)
+fold 2 E200: done (5226s)
+fold 3 D1: done (5677s)
+fold 3 D3: done (6292s)
+fold 3 E200: done (6839s)
+fold 4 D1: done (7250s)
+fold 4 D3: done (7826s)
+fold 4 E200: done (8347s)
+ENSEMBLE raw CV=1.0274 mae=0.5002 cov=0.604 width=0.992
+fold 0: calibrated score=0.9187 cov=0.780 width=1.510
+fold 1: calibrated score=1.0094 cov=0.759 width=1.451
+fold 2: calibrated score=0.9811 cov=0.764 width=1.501
+fold 3: calibrated score=0.9811 cov=0.762 width=1.491
+fold 4: calibrated score=0.9642 cov=0.779 width=1.532
+TOTAL raw=1.0274 | src-bucket calibrated CV=0.9705 mae=0.5002 cov=0.769 width=1.497
+saved cv_b5.json 8357s

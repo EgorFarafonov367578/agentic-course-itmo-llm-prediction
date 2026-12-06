@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "evaluation_id": "f9d8e5cddc3365b91402291a4730f6ea6e4ab8e818abc14ca007b9d3570f2dc0",
+  "scores": [
+    {
+      "candidate_id": "c1-knn-minilm",
+      "score": 1.0045775593432644
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "evaluation_id": "a1058dcef6a0c6f2f9f6148bf759d8bc1b721e8364208df6f749e141fc5801e8",
+  "scores": [
+    {
+      "candidate_id": "b3-lgbm-lsa",
+      "score": 0.9695846519125643
+    }
+  ]
+}

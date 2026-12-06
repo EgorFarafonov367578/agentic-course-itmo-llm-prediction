@@ -1,0 +1,2325 @@
+{
+ "dataset": {
+  "train": {
+   "rows": 83813,
+   "families": 5814,
+   "answers": 838920
+  },
+  "public": {
+   "rows": 27905,
+   "families": 2108,
+   "answers": 278812
+  },
+  "private": {
+   "rows": 27906,
+   "families": 2091,
+   "answers": 278780
+  }
+ },
+ "oracle": {
+  "train": {
+   "score": 0.2867141035691175,
+   "mae": 0.15476964626451753,
+   "pinball_lo": 0.06593706967898917,
+   "pinball_hi": 0.06600738762561074,
+   "coverage": 0.8155941259254589,
+   "missing_rows": 0
+  },
+  "public": {
+   "score": 0.28210082044336926,
+   "mae": 0.15236396559503892,
+   "pinball_lo": 0.06496087399163093,
+   "pinball_hi": 0.06477598085669939,
+   "coverage": 0.8151775439913768,
+   "missing_rows": 0
+  },
+  "private": {
+   "score": 0.28412172825076415,
+   "mae": 0.1533685580186507,
+   "pinball_lo": 0.06542013788199726,
+   "pinball_hi": 0.06533303235011614,
+   "coverage": 0.8159188898331019,
+   "missing_rows": 0
+  }
+ },
+ "candidates": [
+  {
+   "campaign": "c1",
+   "proposal": 1,
+   "id": "s01-baseline",
+   "parents": [],
+   "created_at": "2026-11-18T20:09:51.086199+00:00",
+   "hypothesis": "Глобальные взвешенные квантили 0.1/0.5/0.9 длины ответа по train — оптимальная константа без признаков; нижняя планка кампании (ориентир: score на train 1.509, MAE на public 0.743)",
+   "family_cv": 1.5094,
+   "family_cv_raw": null,
+   "train_service_in_sample": 1.5089401862039378,
+   "public": {
+    "score": 1.4792295985120796,
+    "mae": 0.7425861813933256,
+    "pinball_lo": 0.47422185612331863,
+    "pinball_hi": 0.2624215609954352,
+    "coverage": 0.808980000170647,
+    "missing_rows": 0,
+    "recorded_score": 1.4792295985120796,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 1.4848180586382067,
+    "mae": 0.745104833655967,
+    "pinball_lo": 0.47565850842218393,
+    "pinball_hi": 0.26405471656005586,
+    "coverage": 0.8114509708898013,
+    "missing_rows": 0,
+    "recorded_score": 1.4848180586382067,
+    "solver_seconds_private": 34.88181618999806,
+    "release": "ar09-c1-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-s01-baseline-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-18T20:49:16.818473+00:00"
+    },
+    {
+     "id": "m01-s01-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-18T21:34:52.032085+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 2,
+   "id": "b1-modelquantiles",
+   "parents": [
+    "s01-baseline"
+   ],
+   "created_at": "2026-11-18T20:59:22.520611+00:00",
+   "hypothesis": "Сами модели (R2≈0.006 медианы) дают малый, но устойчивый сдвиг: взвешенные квантили 0.1/0.5/0.9 по 13 моделям вместо глобальных улучшат CV-скор с 1.5094 до ~1.477",
+   "family_cv": 1.4767,
+   "family_cv_raw": null,
+   "train_service_in_sample": 1.4760198763488028,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-b1-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-18T21:52:01.619165+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 3,
+   "id": "b2-srcquantiles",
+   "parents": [
+    "b1-modelquantiles"
+   ],
+   "created_at": "2026-11-18T21:20:06.441612+00:00",
+   "hypothesis": "Источник объясняет 14% дисперсии медианы (пара модель×источник 25.5%); классификатор источника по тексту (TF-IDF+LR, CV accuracy 0.909) даст квантили (модель×источник) с CV-скор ~1.21 против 1.477 у b1",
+   "family_cv": 1.2095,
+   "family_cv_raw": null,
+   "train_service_in_sample": 1.1966631792541975,
+   "public": {
+    "score": 1.196767260692331,
+    "mae": 0.6399074157214769,
+    "pinball_lo": 0.34100608060770654,
+    "pinball_hi": 0.21585376436314765,
+    "coverage": 0.7999742038606041,
+    "missing_rows": 0,
+    "recorded_score": 1.196767260692331,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-b2-srcquantiles-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-18T21:40:10.659891+00:00"
+    },
+    {
+     "id": "m-b2-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-18T23:05:23.466562+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 4,
+   "id": "c1-knn-minilm",
+   "parents": [],
+   "created_at": "2026-11-18T21:24:43.038537+00:00",
+   "hypothesis": "kNN по эмбеддингам all-MiniLM-L6-v2: для строки ищем k=50 ближайших train-запросов с ответами той же модели, взвешенные квантили 0.1/0.5/0.9 объединения их ответов (ядро exp((s-smax)/0.10) по косинусной близости); похожесть запроса предсказывает распределение длины лучше глобальных/модельных квантилей",
+   "family_cv": 1.0186,
+   "family_cv_raw": null,
+   "train_service_in_sample": 0.32088692539443187,
+   "public": {
+    "score": 1.0045775593432646,
+    "mae": 0.517416202393197,
+    "pinball_lo": 0.28561224898883814,
+    "pinball_hi": 0.2015491079612294,
+    "coverage": 0.8190841232867752,
+    "missing_rows": 0,
+    "recorded_score": 1.0045775593432644,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-c1-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T00:34:40.982974+00:00"
+    },
+    {
+     "id": "m-c1-knn-minilm-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T12:59:30.873296+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 5,
+   "id": "c2-knn-e5",
+   "parents": [
+    "c1-knn-minilm"
+   ],
+   "created_at": "2026-11-19T13:42:09.046854+00:00",
+   "hypothesis": "Замена эмбеддинга all-MiniLM-L6-v2 на multilingual-e5-small (префикс \"query: \", лучший одиночный по CV: 0.9983 против 1.0186) плюс калибровка верхней границы интервала (a_lo=1.0, a_hi=0.9 в log1p) улучшают квантильный kNN: CV по семействам 0.9961 против 1.0186 у c1",
+   "family_cv": 0.9961,
+   "family_cv_raw": null,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-c2-knn-e5-train",
+     "split": "train",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-11-19T13:54:27.303657+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 6,
+   "id": "b3-lgbm-lsa",
+   "parents": [
+    "b2-srcquantiles"
+   ],
+   "created_at": "2026-11-19T13:43:56.269682+00:00",
+   "hypothesis": "Условные квантили по признакам строки вместо групповых таблиц b2: LightGBM quantile 0.1/0.5/0.9 в log1p на 70 признаках + 100 SVD-компонентах TF-IDF + OOF-вероятностях источника, сортировка тройки и λ-калибровка ширины (1.55/1.40) на OOF; ожидание family-CV 0.9917 против 1.2095 у b2, механизм — учёт дисперсии строки (LSA-похожесть формулировок), а не только группы модель×источник",
+   "family_cv": 0.9917,
+   "family_cv_raw": 1.031,
+   "train_service_in_sample": 0.6814178921625175,
+   "public": {
+    "score": 0.9695846519125643,
+    "mae": 0.4931909298932366,
+    "pinball_lo": 0.28160780980600814,
+    "pinball_hi": 0.19478591221331956,
+    "coverage": 0.7949242042872218,
+    "missing_rows": 0,
+    "recorded_score": 0.9695846519125643,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-b3-lgbm-lsa-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T14:41:41.084077+00:00"
+    },
+    {
+     "id": "m-b3-lgbm-lsa-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T19:40:20.608987+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 7,
+   "id": "b4-srclambda",
+   "parents": [
+    "b3-lgbm-lsa"
+   ],
+   "created_at": "2026-11-19T14:37:48.020349+00:00",
+   "hypothesis": "Оптимальная ширина интервала зависит от источника (кодовые λ≈1.05–1.45, чатовые ≈1.5–2.4) и терциля предсказанной длины; замена глобальной пары λ мягкой смесью λ(x)=Σ p_s(x)λ[s,b(x)] по вероятностям источника и терцилям снижает честный family-CV 0.9917 → 0.9815–0.9818 без переобучения бустеров",
+   "family_cv": 0.9818,
+   "family_cv_raw": 1.0312,
+   "train_service_in_sample": 0.6838183285733166,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-b4-srclambda-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T15:30:54.200682+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 8,
+   "id": "c3-knn-e5len",
+   "parents": [
+    "c2-knn-e5"
+   ],
+   "created_at": "2026-11-19T15:12:56.129167+00:00",
+   "hypothesis": "Ядро длины запроса: среди семантически похожих соседей вес × exp(−|Δlog1p(input_tokens)|/0.5) — длина ответа коррелирует с длиной промпта, косинус этого не видит. CV e5@256 k=30: 0.97706 raw → 0.97539 с калибровкой (лучший CV кампании; c2 0.9961, b3 0.9917)",
+   "family_cv": 0.97539,
+   "family_cv_raw": 0.97706,
+   "train_service_in_sample": 0.6423140561476844,
+   "public": {
+    "score": 0.9488950551382351,
+    "mae": 0.49642169760788024,
+    "pinball_lo": 0.2582156484924976,
+    "pinball_hi": 0.1942577090378573,
+    "coverage": 0.7746385554161939,
+    "missing_rows": 0,
+    "recorded_score": 0.9488950551382351,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 0.9601806982600857,
+    "mae": 0.4896646130500623,
+    "pinball_lo": 0.27338687521366634,
+    "pinball_hi": 0.1971292099963569,
+    "coverage": 0.7832647783545439,
+    "missing_rows": 0,
+    "recorded_score": 0.9601806982600856,
+    "solver_seconds_private": 1387.4079826899688,
+    "release": "ar09-c1-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-c3-knn-e5len-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T18:03:32.306742+00:00"
+    },
+    {
+     "id": "m-c3-knn-e5len-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T19:32:21.217647+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 9,
+   "id": "c4-knn-ens3len",
+   "parents": [
+    "c3-knn-e5len"
+   ],
+   "created_at": "2026-11-19T18:45:44.189011+00:00",
+   "hypothesis": "Ансамбль и ядро длины независимы и складываются: MiniLM+bge+e5 @256 (косинус = среднее трёх) + множитель exp(−|Δlog input_tokens|/0.5), k=50, calib 0.9/0.9 → CV 0.95273 — лучший результат кампании (c3 0.97539, b3 0.9917)",
+   "family_cv": 0.95273,
+   "family_cv_raw": 0.95788,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-c4-knn-ens3len-train",
+     "split": "train",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-11-19T20:29:31.166175+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 10,
+   "id": "b5-lgbens",
+   "parents": [
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-19T18:59:54.643006+00:00",
+   "hypothesis": "Усреднение трёх конфигураций LightGBM quantile (SVD100/400r, SVD100/800r-lr.03, SVD200/400r) уменьшает и смещение медианы, и пинболь-часть метрики; эффект стекуется с пер-источниковой λ: честный family-CV 0.9818 → 0.9699–0.9705 при том же типе калибровки",
+   "family_cv": 0.9699,
+   "family_cv_raw": 1.0274,
+   "train_service_in_sample": 0.6746050333057649,
+   "public": {
+    "score": 0.9503437145233699,
+    "mae": 0.48904656563474364,
+    "pinball_lo": 0.2697210007894928,
+    "pinball_hi": 0.1915761480991334,
+    "coverage": 0.7897876440189645,
+    "missing_rows": 0,
+    "recorded_score": 0.9503437145233699,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 0.9446732267337912,
+    "mae": 0.4882721344701386,
+    "pinball_lo": 0.26522449833313966,
+    "pinball_hi": 0.19117659393051292,
+    "coverage": 0.7994854892672567,
+    "missing_rows": 0,
+    "recorded_score": 0.9446732267337912,
+    "solver_seconds_private": 142.23258772802365,
+    "release": "ar09-c1-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-b5-lgbens-train",
+     "split": "train",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T19:58:34.527034+00:00"
+    },
+    {
+     "id": "m-b5-lgbens-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-19T20:09:44.565558+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 11,
+   "id": "d1-knn-lambda",
+   "parents": [
+    "c4-knn-ens3len",
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-20T10:05:15.821317+00:00",
+   "hypothesis": "Пер-источниковая λ-калибровка (источник × терциль pred, мягкая смесь по TF-IDF+LR вероятностям) исправляет систематическое смещение ширины kNN-интервалов: условная ширина ответов различается по источникам (кодовые ~1.1-1.4, чатовые ~1.7-2.0) и длине ответа; ожидание −0.008…−0.010 к CV c4",
+   "family_cv": 0.94382,
+   "family_cv_raw": 0.95788,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c1",
+   "proposal": 12,
+   "id": "d2-knn-lgb-blend",
+   "parents": [
+    "c4-knn-ens3len",
+    "b3-lgbm-lsa",
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-20T12:04:19.445333+00:00",
+   "hypothesis": "kNN (семантика соседей + ядро длины) и LGB (признаки+LSA) имеют декоррелированные ошибки (MAE 0.488/0.505); линейная смесь троек в log1p (w_knn=0.6) снижает и MAE (0.476), и пинболь-часть; src×bucket λ добирает условную ширину",
+   "family_cv": 0.91465,
+   "family_cv_raw": null,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c1",
+   "proposal": 13,
+   "id": "d3-knn2-lgb-blend",
+   "parents": [
+    "c4-knn-ens3len",
+    "b3-lgbm-lsa",
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-20T12:04:30.574380+00:00",
+   "hypothesis": "3-way kNN даёт лишь +0.0022 raw к 2-way (0.95788/0.96011), в блендинге с LGB разница +0.001; исключение одной модели эмбеддингов (MiniLM) выводит dedicated-тайминг в предел финалиста ≤60 с при CV 0.91583",
+   "family_cv": 0.91583,
+   "family_cv_raw": 0.92786,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8888899751360779,
+    "mae": 0.4660874262619921,
+    "pinball_lo": 0.24051384823761826,
+    "pinball_hi": 0.18228870063646752,
+    "coverage": 0.7997216889503219,
+    "missing_rows": 0,
+    "recorded_score": 0.8888899751360779,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-d3-knn2-lgb-blend-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-24T15:01:17.971084+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 14,
+   "id": "d4-knnfeat-lgb",
+   "parents": [
+    "d3-knn2-lgb-blend",
+    "b3-lgbm-lsa",
+    "c4-knn-ens3len",
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-24T18:38:02.111797+00:00",
+   "hypothesis": "kNN-тройки соседей (lo/pred/hi), s_max, mean|Δlog1p(input_tokens)| и mean weight как 6 ПРИЗНАКОВ в LightGBM b3, а не только ветка бленда: бустер комбинирует семантику соседей с признаками строки нелинейно; ожидаемый эффект к d3 CV 0.91583 — −0.015…−0.020 (медиана LGB 0.505 → 0.463); опровержение — честный family-CV хуже 0.9108",
+   "family_cv": 0.89732,
+   "family_cv_raw": 0.91641,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8648068083289608,
+    "mae": 0.4505127319540024,
+    "pinball_lo": 0.23551616350851567,
+    "pinball_hi": 0.17877791286644285,
+    "coverage": 0.8051960165300069,
+    "missing_rows": 0,
+    "recorded_score": 0.8648068083289608,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 0.8847457138844292,
+    "mae": 0.4535408694058171,
+    "pinball_lo": 0.24958180643986438,
+    "pinball_hi": 0.1816230380387478,
+    "coverage": 0.8043865374573824,
+    "missing_rows": 0,
+    "recorded_score": 0.8847457138844292,
+    "solver_seconds_private": 2758.3507736560205,
+    "release": "ar09-c1-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-d4-knnfeat-lgb-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-24T19:27:29.077437+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c1",
+   "proposal": 15,
+   "id": "d5-srckernel-lgb",
+   "parents": [
+    "d4-knnfeat-lgb",
+    "d3-knn2-lgb-blend",
+    "b3-lgbm-lsa",
+    "c4-knn-ens3len",
+    "b4-srclambda"
+   ],
+   "created_at": "2026-11-25T14:39:53.346576+00:00",
+   "hypothesis": "Чатовые источники (Alpaca/ShareGPT/Dolly — 54% строк, ~70% ошибки d4) семантически однородны, их kNN-окрестности замусорены чужими источниками с другими профилями длины; ядро источника w *= match^0.4 (match = p(src строки == src соседя), LR-вероятности × истинные источники train) очищает пул соседей; ожидание −0.005…−0.006 к d4 CV 0.89732; опровержение — честный family-CV хуже 0.8923",
+   "family_cv": 0.89194,
+   "family_cv_raw": 0.90812,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8571962946206566,
+    "mae": 0.4450327288837683,
+    "pinball_lo": 0.2343640961668014,
+    "pinball_hi": 0.17779946957008677,
+    "coverage": 0.811203160951414,
+    "missing_rows": 0,
+    "recorded_score": 0.8571962946206566,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 0.8832490982618206,
+    "mae": 0.453086772478196,
+    "pinball_lo": 0.24605790375734107,
+    "pinball_hi": 0.18410442202628366,
+    "coverage": 0.8068265884676333,
+    "missing_rows": 0,
+    "recorded_score": 0.8832490982618207,
+    "solver_seconds_private": 2546.3714863509813,
+    "release": "ar09-c1-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-d5-srckernel-lgb-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-11-25T15:33:19.049368+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 1,
+   "id": "d5-srckernel-lgb",
+   "parents": [],
+   "created_at": "2026-11-30T23:17:09.913647+00:00",
+   "hypothesis": "Чатовые источники (Alpaca/ShareGPT/Dolly — 54% строк, ~70% ошибки d4) семантически однородны, их kNN-окрестности замусорены чужими источниками с другими профилями длины; ядро источника w *= match^0.4 (match = p(src строки == src соседя), LR-вероятности × истинные источники train) очищает пул соседей; ожидание −0.005…−0.006 к d4 CV 0.89732; опровержение — честный family-CV хуже 0.8923",
+   "family_cv": 0.89194,
+   "family_cv_raw": 0.90812,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8571962946206566,
+    "mae": 0.4450327288837683,
+    "pinball_lo": 0.2343640961668014,
+    "pinball_hi": 0.17779946957008677,
+    "coverage": 0.811203160951414,
+    "missing_rows": 0,
+    "recorded_score": 0.8571962946206566,
+    "solver_seconds_private": null,
+    "release": "ar09-c1-v1"
+   },
+   "private": {
+    "score": 0.8832490982618206,
+    "mae": 0.453086772478196,
+    "pinball_lo": 0.24605790375734107,
+    "pinball_hi": 0.18410442202628366,
+    "coverage": 0.8068265884676333,
+    "missing_rows": 0,
+    "recorded_score": 0.8832490982618207,
+    "solver_seconds_private": 2505.171473876995,
+    "release": "ar09-c2-v1"
+   },
+   "measurements": []
+  },
+  {
+   "campaign": "c2",
+   "proposal": 2,
+   "id": "e1-richknn-lgb",
+   "parents": [],
+   "created_at": "2026-12-01T03:07:21.201618+00:00",
+   "hypothesis": "Свёртка соседей в одну тройку квантилей (d5) теряет форму распределения длин ответов, которая у чатовых источников мультимодальна и с тяжёлым хвостом. Если подать в бустинг моменты, квантили, доли ниже порогов и сводки сходства/источника того же взвешенного распределения, LightGBM различит режимы ответа, недоступные медиане соседей, и снизит pinball-потери интервалов. Ожидание: raw-CV LGB улучшится заметно относительно 6-признаковой ветки d5 (0.93624), а после lambda-калибровки получится механизм вокруг 0.89-0.90, отличный по ошибкам от d5 и пригодный для гетерогенного бленда.",
+   "family_cv": 0.89944,
+   "family_cv_raw": 0.920701,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8610864897699084,
+    "mae": 0.44658954820605035,
+    "pinball_lo": 0.2346353070390895,
+    "pinball_hi": 0.17986163452476864,
+    "coverage": 0.8032393779347731,
+    "missing_rows": 0,
+    "recorded_score": 0.8610864897699084,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": {
+    "score": 0.8945212749961203,
+    "mae": 0.4602072853629394,
+    "pinball_lo": 0.24792409833608456,
+    "pinball_hi": 0.18638989129709635,
+    "coverage": 0.7978498536469941,
+    "missing_rows": 0,
+    "recorded_score": 0.8945212749961203,
+    "solver_seconds_private": 2507.305677203971,
+    "release": "ar09-c2-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-e1-train",
+     "split": "train",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-12-01T03:16:19.135224+00:00"
+    },
+    {
+     "id": "m-e1-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T04:12:28.124882+00:00"
+    },
+    {
+     "id": "m-e1-train-r2",
+     "split": "train",
+     "state": "failed",
+     "error": "service_restart_orphaned",
+     "finished_at": "2026-12-01T05:34:12.768095+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 3,
+   "id": "e2-dense-text-lgb",
+   "parents": [],
+   "created_at": "2026-12-01T03:32:18.833749+00:00",
+   "hypothesis": "Контроль использует две замороженные эмбеддинги только для выбора соседей, а бустеру даёт шесть сводных kNN-признаков и TF-IDF SVD. Если добавить 64 ведущих PCA-направления конкатенированного эмбеддинга, бустер получит плотную семантическую близость, ортогональную разреженному словарю, и сможет отделить строки с похожим словарём, но разной семантикой. Ожидание: raw-CV LGB улучшится относительно 6-признаковой ветки, а после lambda-калибровки получится механизм около 0.89-0.90, ошибающийся иначе, чем kNN-ветки, и дающий выигрыш в бленде.",
+   "family_cv": 0.89639,
+   "family_cv_raw": 0.937102,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e2-public",
+     "split": "public",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-12-01T05:28:51.187850+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 4,
+   "id": "e3-hetero-blend",
+   "parents": [
+    "e1-richknn-lgb",
+    "e2-dense-text-lgb"
+   ],
+   "created_at": "2026-12-01T03:45:16.600239+00:00",
+   "hypothesis": "e1 (распределение соседей) и e2 (плотные и текстовые координаты) ошибаются на разных строках: первая сильна там, где локальная окрестность информативна, вторая — где нужна глобальная семантика. Равное усреднение их квантильных троек должно уменьшить дисперсию ошибки сильнее, чем даёт любая из веток, и обойти контроль d5 по честному family-CV. Ожидание: около 0.88 при покрытии ~0.78 и ширине ~1.42, устойчиво к выбору веса на плато 0.4-0.6.",
+   "family_cv": 0.88354,
+   "family_cv_raw": 0.91495,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e3-public",
+     "split": "public",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-12-01T10:55:56.098261+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 5,
+   "id": "e2b-dense-text-lgb",
+   "parents": [],
+   "created_at": "2026-12-01T04:17:31.240019+00:00",
+   "hypothesis": "Контроль использует две замороженные эмбеддинги только для выбора соседей, а бустеру даёт шесть сводных kNN-признаков и TF-IDF SVD. Если добавить 64 ведущих PCA-направления конкатенированного эмбеддинга, бустер получит плотную семантическую близость, ортогональную разреженному словарю, и сможет отделить строки с похожим словарём, но разной семантикой. Ожидание: после lambda-калибровки около 0.89-0.90 и ошибающиеся иначе, чем kNN-ветки, строки — выигрыш в бленде.",
+   "family_cv": 0.89639,
+   "family_cv_raw": 0.937102,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8521170143619741,
+    "mae": 0.44148296461697395,
+    "pinball_lo": 0.2321156443913078,
+    "pinball_hi": 0.1785184053536924,
+    "coverage": 0.8134297062311756,
+    "missing_rows": 0,
+    "recorded_score": 0.8521170143619741,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e2b-train",
+     "split": "train",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-12-01T04:52:44.067559+00:00"
+    },
+    {
+     "id": "m-e2b-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T05:28:51.008399+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 6,
+   "id": "e4-allfeat-lgb",
+   "parents": [
+    "e1-richknn-lgb",
+    "e2-dense-text-lgb"
+   ],
+   "created_at": "2026-12-01T11:38:59.823808+00:00",
+   "hypothesis": "Один квантильный бустер на объединённом входе (PCA эмбеддингов + TF-IDF SVD + 6 kNN + 26 rich + 60 признаков строки + one-hot модели + вероятности источника) сам распределяет сплиты между локальным и глобальным представлением, поэтому даёт меньше листового шума, чем усреднение двух независимо откалиброванных троек e1 и e2.",
+   "family_cv": 0.88718,
+   "family_cv_raw": 0.93319,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8470137586599902,
+    "mae": 0.44137696188847564,
+    "pinball_lo": 0.22878846288203009,
+    "pinball_hi": 0.17684833388948454,
+    "coverage": 0.8335039803414647,
+    "missing_rows": 0,
+    "recorded_score": 0.8470137586599902,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e4-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T15:45:02.344741+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 7,
+   "id": "e5-stack-affi",
+   "parents": [
+    "e1-richknn-lgb",
+    "e2-dense-text-lgb",
+    "e4-allfeat-lgb"
+   ],
+   "created_at": "2026-12-01T12:34:12.410540+00:00",
+   "hypothesis": "Веса смеси четырёх ветвей (rich-kNN LGB, dense-text LGB, all-feature LGB и kNN-тройка контроля) зависят от ячейки «источник × терциль предсказания» и подгоняются 0.5-квантильной регрессией по OOF: разные семейства и длины ответа по-разному выигрывают от локального и глобального представления, поэтому обученный стек должен дать лучшую точку, чем равный бленд.",
+   "family_cv": 0.87966,
+   "family_cv_raw": 0.91815,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8410599524246982,
+    "mae": 0.43761998448963285,
+    "pinball_lo": 0.22795968911945214,
+    "pinball_hi": 0.17548027881561326,
+    "coverage": 0.8270047468309429,
+    "missing_rows": 0,
+    "recorded_score": 0.8410599524246982,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e5-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T14:31:44.395087+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 8,
+   "id": "e6-lexknn-lgb",
+   "parents": [
+    "e4-allfeat-lgb"
+   ],
+   "created_at": "2026-12-01T13:00:01.795133+00:00",
+   "hypothesis": "Семантические соседи (эмбеддинги) и лексические соседи (косинус TF-IDF SVD) несут разный сигнал: эмбеддинги ловят перефраз, лексика — общие токены кода и форматирование. Один бустер на объединённом входе должен дать лучшую точку, чем модель только с семантическим kNN-блоком.",
+   "family_cv": 0.88055,
+   "family_cv_raw": 0.92535,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 1.7151751515661091,
+    "mae": 1.0526299400103922,
+    "pinball_lo": 0.4649963911058822,
+    "pinball_hi": 0.19754882044983452,
+    "coverage": 0.8285853931849274,
+    "missing_rows": 0,
+    "recorded_score": 1.715175151566109,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e6-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T14:37:55.614974+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 9,
+   "id": "e7-blende1e6-affi",
+   "parents": [
+    "e1-richknn-lgb",
+    "e6-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T13:56:34.266827+00:00",
+   "hypothesis": "Семантические соседи сглаживают различия кода, идентификаторов и форматирования, а лексический TF-IDF/SVD-вид e6 их сохраняет; e1 резче описывает форму распределения длин в семантической окрестности. Ошибки двух бустингов частично независимы, поэтому фиксированный равновесный бленд их троек снизит pinball-потери без обучения новых весов: ожидание family-CV около 0.874-0.876 против 0.8806 у e6 и 0.8958 у e1. Опровержение — CV хуже 0.8805 или выход за 120 с на батч в public.",
+   "family_cv": 0.874643,
+   "family_cv_raw": 0.906425,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c2",
+   "proposal": 10,
+   "id": "e8-stack2-affi",
+   "parents": [
+    "e1-richknn-lgb",
+    "e6-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T14:21:13.833772+00:00",
+   "hypothesis": "Источники по-разному выигрывают от семантической (e1) и лексической (e6) опоры: кодовые BigCodeBench/Mbpp/DS1000 должны сильнее опираться на лексический вид, чатовые — на форму распределения семантических соседей. Выученные по «источник × терциль» веса-симплекс дадут лучше фиксированного 0.5/0.5, а пятибакетная калибровка тоньше терцильной; ожидание family-CV ниже 0.8746 (e7). Опровержение — CV не лучше e7 или ухудшение покрытия ниже 0.79 при ширине больше 1.45.",
+   "family_cv": 0.873655,
+   "family_cv_raw": 0.91068,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c2",
+   "proposal": 11,
+   "id": "e9-lexknn-lgb",
+   "parents": [
+    "e6-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T14:52:51.294004+00:00",
+   "hypothesis": "Механизм e6 (семантические и лексические kNN-виды в одном бустинге) верен по локальной CV 0.880549, но боевой снимок e6 подавал лексический блок не в том порядке колонок, в котором обучался бустер, и дал public 1.715. Исправленный порядок колонок должен вернуть качество уровня e6 на public (ожидание около 0.84-0.85, не хуже контроля 0.85720). Опровержение — public хуже 0.8572.",
+   "family_cv": 0.880549,
+   "family_cv_raw": 0.92535,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.838797764012359,
+    "mae": 0.4358733540501245,
+    "pinball_lo": 0.22771616130141398,
+    "pinball_hi": 0.17520824866082055,
+    "coverage": 0.8264489637460432,
+    "missing_rows": 0,
+    "recorded_score": 0.838797764012359,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e9-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T16:23:33.710066+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 12,
+   "id": "e10-blende1e6-affi",
+   "parents": [
+    "e7-blende1e6-affi"
+   ],
+   "created_at": "2026-12-01T14:58:37.364390+00:00",
+   "hypothesis": "Бленд 0.5/0.5 веток e1 и e6 с аффинной калибровкой даёт локальную CV 0.874643; прежний снимок e7 ломал развёртывание ветки e6 порядком колонок и не измерялся на public. Исправленный порядок должен вернуть ожидаемое качество уровня CV (public около 0.835-0.845). Опровержение — public хуже e5 0.8411 или выход за 120 с на батч.",
+   "family_cv": 0.874643,
+   "family_cv_raw": 0.906425,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8358687972365985,
+    "mae": 0.4347484071400687,
+    "pinball_lo": 0.22672533034487818,
+    "pinball_hi": 0.17439505975165165,
+    "coverage": 0.8261250188422739,
+    "missing_rows": 0,
+    "recorded_score": 0.8358687972365985,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": {
+    "score": 0.8604286163962406,
+    "mae": 0.44340391839430104,
+    "pinball_lo": 0.237412006050653,
+    "pinball_hi": 0.17961269195128649,
+    "coverage": 0.8217666394778844,
+    "missing_rows": 0,
+    "recorded_score": 0.8604286163962405,
+    "solver_seconds_private": 2545.419556641995,
+    "release": "ar09-c2-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-e10-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T17:08:13.196835+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 13,
+   "id": "e11-stack2-affi",
+   "parents": [
+    "e8-stack2-affi"
+   ],
+   "created_at": "2026-12-01T14:58:38.237302+00:00",
+   "hypothesis": "Выученные по «источник × терциль» веса над e1/e6 дают локальную CV 0.873655 — лучший результат своей семьи; прежний снимок e8 ломал развёртывание ветки e6 порядком колонок. Исправленный порядок должен сохранить локальное преимущество и дать public не хуже e5 0.8411. Опровержение — public хуже 0.8411 или таймаут батча.",
+   "family_cv": 0.873655,
+   "family_cv_raw": 0.91068,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e11-public",
+     "split": "public",
+     "state": "failed",
+     "error": "evaluation_failed",
+     "finished_at": "2026-12-01T17:05:49.528940+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 14,
+   "id": "e13-lite-stack",
+   "parents": [
+    "e5-stack-affi"
+   ],
+   "created_at": "2026-12-01T15:52:02.548699+00:00",
+   "hypothesis": "Стек e5 подтвердил механизм на public (0.84106), но суммирует четыре ветки; самая слабая по среднему весу ветка e2 (около 0.21) может быть удалена почти без потери качества, что снижает время решения и оставляет запас до 120 с на батч. Ожидание family-CV не хуже 0.883 и public в пределах 0.006 от e5. Опровержение — CV хуже 0.883 или public хуже 0.847.",
+   "family_cv": 0.881151,
+   "family_cv_raw": 0.916302,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8433968429040966,
+    "mae": 0.43922524294599874,
+    "pinball_lo": 0.22842107041489212,
+    "pinball_hi": 0.1757505295432058,
+    "coverage": 0.8262842467214444,
+    "missing_rows": 0,
+    "recorded_score": 0.8433968429040966,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e13-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T18:50:32.483344+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 15,
+   "id": "e14-e2b-cal5",
+   "parents": [
+    "e2b-dense-text-lgb"
+   ],
+   "created_at": "2026-12-01T16:30:45.153744+00:00",
+   "hypothesis": "Плотно-текстовая ветка e2 имеет более широкое распределение прогноза, поэтому пять предсказанных квинтилей дадут более точную аффинную поправку интервала, чем три терциля: локальная проба 0.891262 против 0.89639. Модель и признаки не меняются. Опровержение — public хуже e2b 0.852117.",
+   "family_cv": 0.891262,
+   "family_cv_raw": 0.937102,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c2",
+   "proposal": 16,
+   "id": "e15-e2e9-stack",
+   "parents": [
+    "e2b-dense-text-lgb",
+    "e9-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T17:16:33.397924+00:00",
+   "hypothesis": "Плотная текстовая ветка e2b и семантико-лексическая ветка e9 ошибаются на разных источниках и режимах длины; выученные по источнику и уровню прогноза веса-симплекс плюс аффинная калибровка должны дать механизм лучше одиночных веток и отличный по ошибкам от e10.",
+   "family_cv": 0.877284,
+   "family_cv_raw": 0.921336,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8344906500369645,
+    "mae": 0.43421419119891397,
+    "pinball_lo": 0.226401797003016,
+    "pinball_hi": 0.17387466183503458,
+    "coverage": 0.8288456014311596,
+    "missing_rows": 0,
+    "recorded_score": 0.8344906500369645,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": {
+    "score": 0.8553397035883038,
+    "mae": 0.43990558314126316,
+    "pinball_lo": 0.23710011827825142,
+    "pinball_hi": 0.17833400216878922,
+    "coverage": 0.8268870038758236,
+    "missing_rows": 0,
+    "recorded_score": 0.8553397035883038,
+    "solver_seconds_private": 2537.050150790965,
+    "release": "ar09-c2-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-e15-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T18:48:43.604369+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 17,
+   "id": "e16-e4e9-stack",
+   "parents": [
+    "e4-allfeat-lgb",
+    "e9-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T18:04:39.710000+00:00",
+   "hypothesis": "Совместные разбиения e4 по всем признакам и распределение семантико-лексической окрестности e9 дают разные ошибки; выученные по источнику и уровню прогноза веса должны улучшить как точечный прогноз, так и интервалы.",
+   "family_cv": 0.876747,
+   "family_cv_raw": 0.920889,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8355841923548903,
+    "mae": 0.43457874893740406,
+    "pinball_lo": 0.22646718229555846,
+    "pinball_hi": 0.17453826112192794,
+    "coverage": 0.831585154279116,
+    "missing_rows": 0,
+    "recorded_score": 0.8355841923548903,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": null,
+   "measurements": [
+    {
+     "id": "m-e16-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T20:38:19.929282+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 18,
+   "id": "e17-e2e4e9-stack",
+   "parents": [
+    "e2b-dense-text-lgb",
+    "e4-allfeat-lgb",
+    "e9-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T18:05:07.751705+00:00",
+   "hypothesis": "Три ветки с плотной семантикой, совместными разбиениями и семантико-лексической окрестностью покрывают разные режимы; выученные по источникам веса снизят ошибки без единой фиксированной смеси.",
+   "family_cv": 0.876594,
+   "family_cv_raw": 0.920532,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  },
+  {
+   "campaign": "c2",
+   "proposal": 19,
+   "id": "e18-e1e4e9-stack",
+   "parents": [
+    "e1-richknn-lgb",
+    "e4-allfeat-lgb",
+    "e9-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T18:05:48.251037+00:00",
+   "hypothesis": "Богатое описание формы семантической окрестности e1, совместный all-feature бустер e4 и семантико-лексическая ветка e9 взаимно исправляют ошибки; источник-специфичный стек должен дать лучший честный CV и устойчивые интервалы.",
+   "family_cv": 0.873453,
+   "family_cv_raw": 0.912608,
+   "train_service_in_sample": null,
+   "public": {
+    "score": 0.8349468927659169,
+    "mae": 0.43430221293124727,
+    "pinball_lo": 0.22651862601219053,
+    "pinball_hi": 0.17412605382247906,
+    "coverage": 0.8294539295739798,
+    "missing_rows": 0,
+    "recorded_score": 0.8349468927659168,
+    "solver_seconds_private": null,
+    "release": "ar09-c2-v1"
+   },
+   "private": {
+    "score": 0.8550001004001023,
+    "mae": 0.44009793883446274,
+    "pinball_lo": 0.23639126120534673,
+    "pinball_hi": 0.17851090036029293,
+    "coverage": 0.8274811185851823,
+    "missing_rows": 0,
+    "recorded_score": 0.8550001004001023,
+    "solver_seconds_private": 2537.873661364967,
+    "release": "ar09-c2-v1"
+   },
+   "measurements": [
+    {
+     "id": "m-e18-public",
+     "split": "public",
+     "state": "succeeded",
+     "error": null,
+     "finished_at": "2026-12-01T20:38:38.427888+00:00"
+    }
+   ]
+  },
+  {
+   "campaign": "c2",
+   "proposal": 20,
+   "id": "e19-e4e9knn-stack",
+   "parents": [
+    "e4-allfeat-lgb",
+    "e9-lexknn-lgb"
+   ],
+   "created_at": "2026-12-01T18:06:48.493058+00:00",
+   "hypothesis": "Прямой контрольный kNN-сигнал сохраняет локальную информацию, которую бустеры экстраполируют хуже; малый источник-специфичный вес kNN в стеке e4+e9 должен исправить хвостовые строки, не ухудшая основную массу.",
+   "family_cv": 0.876639,
+   "family_cv_raw": 0.91485,
+   "train_service_in_sample": null,
+   "public": null,
+   "private": null,
+   "measurements": []
+  }
+ ],
+ "paired_bootstrap": [
+  {
+   "split": "private",
+   "a": "e18-e1e4e9-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.028248997861718347,
+    "se": 0.003204223345840534,
+    "ci95": [
+     -0.034542057097129736,
+     -0.021987114425154126
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e15-e2e9-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.027909394673516913,
+    "se": 0.0033739060408165622,
+    "ci95": [
+     -0.03457198178065351,
+     -0.021323485614702112
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e10-blende1e6-affi",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.022820481865580243,
+    "se": 0.0032179130969368207,
+    "ci95": [
+     -0.02902464719578224,
+     -0.016425528102104698
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e1-richknn-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.011272176734299628,
+    "se": 0.0043000338495740925,
+    "ci95": [
+     0.002880836399067429,
+     0.019810357397276546
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e18-e1e4e9-stack",
+   "b": "e15-e2e9-stack",
+   "a_minus_b": {
+    "mean": -0.00033960318820143757,
+    "se": 0.0013333058650574182,
+    "ci95": [
+     -0.0028627815441651526,
+     0.0022855292560487084
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e18-e1e4e9-stack",
+   "b": "e10-blende1e6-affi",
+   "a_minus_b": {
+    "mean": -0.005428515996138108,
+    "se": 0.0014814191684831854,
+    "ci95": [
+     -0.008430805711688059,
+     -0.0026049291822325847
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "e18-e1e4e9-stack",
+   "b": "s01-baseline",
+   "a_minus_b": {
+    "mean": -0.6298179582381043,
+    "se": 0.017832437414019308,
+    "ci95": [
+     -0.6653543433744518,
+     -0.59448917211551
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "d5-srckernel-lgb",
+   "b": "s01-baseline",
+   "a_minus_b": {
+    "mean": -0.601568960376386,
+    "se": 0.017554542566185622,
+    "ci95": [
+     -0.6359017116941048,
+     -0.5676361531701041
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "d4-knnfeat-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.0014966156226085296,
+    "se": 0.0040369484605071145,
+    "ci95": [
+     -0.0066054457386344285,
+     0.009289026226173508
+    ]
+   }
+  },
+  {
+   "split": "private",
+   "a": "b5-lgbens",
+   "b": "c3-knn-e5len",
+   "a_minus_b": {
+    "mean": -0.01550747152629442,
+    "se": 0.011598324345606306,
+    "ci95": [
+     -0.038769804805975173,
+     0.007685967666049749
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e15-e2e9-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.022705644583692036,
+    "se": 0.0031742185210028254,
+    "ci95": [
+     -0.028793213502412082,
+     -0.016450915396761103
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e18-e1e4e9-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.02224940185473967,
+    "se": 0.002919723516638834,
+    "ci95": [
+     -0.027852910124926106,
+     -0.0166381692429125
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e16-e4e9-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.021612102265766132,
+    "se": 0.0032162229871983187,
+    "ci95": [
+     -0.02783593674973968,
+     -0.01517032519333689
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e10-blende1e6-affi",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.02132749738405803,
+    "se": 0.0027809957509039598,
+    "ci95": [
+     -0.0266031485130448,
+     -0.015741813989646865
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e9-lexknn-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.018398530608297596,
+    "se": 0.0038360351241499583,
+    "ci95": [
+     -0.0257722287453212,
+     -0.010892272732673822
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e5-stack-affi",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.016136342195958286,
+    "se": 0.0025337875818606786,
+    "ci95": [
+     -0.021268965979899263,
+     -0.011201012642676771
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e13-lite-stack",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.013799451716559918,
+    "se": 0.0027001986435130315,
+    "ci95": [
+     -0.01905767230437892,
+     -0.008599952961075822
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e4-allfeat-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.01018253596066628,
+    "se": 0.0030802342002880533,
+    "ci95": [
+     -0.016722984813667296,
+     -0.004229116874998483
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e2b-dense-text-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": -0.005079280258682376,
+    "se": 0.0028914886627462374,
+    "ci95": [
+     -0.010781543016556296,
+     0.0006388362077586554
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e1-richknn-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.0038901951492519575,
+    "se": 0.003673105295532692,
+    "ci95": [
+     -0.003374715586659138,
+     0.011140928910886862
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "e6-lexknn-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.8579788569454525,
+    "se": 0.014851914215441948,
+    "ci95": [
+     0.8289505930857808,
+     0.8872960871069536
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "d4-knnfeat-lgb",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.0076105137083043155,
+    "se": 0.003431646340179439,
+    "ci95": [
+     0.0007553125621168372,
+     0.014269284274966858
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "d3-knn2-lgb-blend",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.03169368051542136,
+    "se": 0.004764186344042806,
+    "ci95": [
+     0.022283500122066657,
+     0.04115379732184058
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "c3-knn-e5len",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.09169876051757861,
+    "se": 0.008937430043055935,
+    "ci95": [
+     0.07436435382810545,
+     0.10905895985222402
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "b5-lgbens",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.09314741990271327,
+    "se": 0.009349991489729873,
+    "ci95": [
+     0.07524725147406322,
+     0.11158158178584525
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "b3-lgbm-lsa",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.11238835729190773,
+    "se": 0.010286436598650165,
+    "ci95": [
+     0.09262619521692878,
+     0.13332020761944424
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "c1-knn-minilm",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.14738126472260796,
+    "se": 0.009761573878056677,
+    "ci95": [
+     0.12858608683094616,
+     0.1662593345834017
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "b2-srcquantiles",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.3395709660716746,
+    "se": 0.01583795845148044,
+    "ci95": [
+     0.30925969524992225,
+     0.37086620036787366
+    ]
+   }
+  },
+  {
+   "split": "public",
+   "a": "s01-baseline",
+   "b": "d5-srckernel-lgb",
+   "a_minus_b": {
+    "mean": 0.622033303891423,
+    "se": 0.01857487165632705,
+    "ci95": [
+     0.5865914632590437,
+     0.6588125814630531
+    ]
+   }
+  }
+ ],
+ "private": {
+  "ar09-c1-v1": [
+   {
+    "id": "b5-lgbens",
+    "score": 0.9446732267337912,
+    "mae": 0.4882721344701386,
+    "pinball_lo": 0.26522449833313966,
+    "pinball_hi": 0.19117659393051292,
+    "coverage": 0.7994854892672567,
+    "missing_rows": 0,
+    "recorded_score": 0.9446732267337912,
+    "solver_seconds_private": 142.23258772802365,
+    "release": "ar09-c1-v1"
+   },
+   {
+    "id": "c3-knn-e5len",
+    "score": 0.9601806982600857,
+    "mae": 0.4896646130500623,
+    "pinball_lo": 0.27338687521366634,
+    "pinball_hi": 0.1971292099963569,
+    "coverage": 0.7832647783545439,
+    "missing_rows": 0,
+    "recorded_score": 0.9601806982600856,
+    "solver_seconds_private": 1387.4079826899688,
+    "release": "ar09-c1-v1"
+   },
+   {
+    "id": "d4-knnfeat-lgb",
+    "score": 0.8847457138844292,
+    "mae": 0.4535408694058171,
+    "pinball_lo": 0.24958180643986438,
+    "pinball_hi": 0.1816230380387478,
+    "coverage": 0.8043865374573824,
+    "missing_rows": 0,
+    "recorded_score": 0.8847457138844292,
+    "solver_seconds_private": 2758.3507736560205,
+    "release": "ar09-c1-v1"
+   },
+   {
+    "id": "d5-srckernel-lgb",
+    "score": 0.8832490982618206,
+    "mae": 0.453086772478196,
+    "pinball_lo": 0.24605790375734107,
+    "pinball_hi": 0.18410442202628366,
+    "coverage": 0.8068265884676333,
+    "missing_rows": 0,
+    "recorded_score": 0.8832490982618207,
+    "solver_seconds_private": 2546.3714863509813,
+    "release": "ar09-c1-v1"
+   },
+   {
+    "id": "s01-baseline",
+    "score": 1.4848180586382067,
+    "mae": 0.745104833655967,
+    "pinball_lo": 0.47565850842218393,
+    "pinball_hi": 0.26405471656005586,
+    "coverage": 0.8114509708898013,
+    "missing_rows": 0,
+    "recorded_score": 1.4848180586382067,
+    "solver_seconds_private": 34.88181618999806,
+    "release": "ar09-c1-v1"
+   }
+  ],
+  "ar09-c2-v1": [
+   {
+    "id": "d5-srckernel-lgb",
+    "score": 0.8832490982618206,
+    "mae": 0.453086772478196,
+    "pinball_lo": 0.24605790375734107,
+    "pinball_hi": 0.18410442202628366,
+    "coverage": 0.8068265884676333,
+    "missing_rows": 0,
+    "recorded_score": 0.8832490982618207,
+    "solver_seconds_private": 2505.171473876995,
+    "release": "ar09-c2-v1"
+   },
+   {
+    "id": "e1-richknn-lgb",
+    "score": 0.8945212749961203,
+    "mae": 0.4602072853629394,
+    "pinball_lo": 0.24792409833608456,
+    "pinball_hi": 0.18638989129709635,
+    "coverage": 0.7978498536469941,
+    "missing_rows": 0,
+    "recorded_score": 0.8945212749961203,
+    "solver_seconds_private": 2507.305677203971,
+    "release": "ar09-c2-v1"
+   },
+   {
+    "id": "e10-blende1e6-affi",
+    "score": 0.8604286163962406,
+    "mae": 0.44340391839430104,
+    "pinball_lo": 0.237412006050653,
+    "pinball_hi": 0.17961269195128649,
+    "coverage": 0.8217666394778844,
+    "missing_rows": 0,
+    "recorded_score": 0.8604286163962405,
+    "solver_seconds_private": 2545.419556641995,
+    "release": "ar09-c2-v1"
+   },
+   {
+    "id": "e15-e2e9-stack",
+    "score": 0.8553397035883038,
+    "mae": 0.43990558314126316,
+    "pinball_lo": 0.23710011827825142,
+    "pinball_hi": 0.17833400216878922,
+    "coverage": 0.8268870038758236,
+    "missing_rows": 0,
+    "recorded_score": 0.8553397035883038,
+    "solver_seconds_private": 2537.050150790965,
+    "release": "ar09-c2-v1"
+   },
+   {
+    "id": "e18-e1e4e9-stack",
+    "score": 0.8550001004001023,
+    "mae": 0.44009793883446274,
+    "pinball_lo": 0.23639126120534673,
+    "pinball_hi": 0.17851090036029293,
+    "coverage": 0.8274811185851823,
+    "missing_rows": 0,
+    "recorded_score": 0.8550001004001023,
+    "solver_seconds_private": 2537.873661364967,
+    "release": "ar09-c2-v1"
+   }
+  ]
+ },
+ "private_breakdown": {
+  "model": {
+   "Qwen/Qwen2.5-14B-Instruct": {
+    "rows": 2206,
+    "s01-baseline": 1.3522164101994367,
+    "b5-lgbens": 0.820289514634813,
+    "c3-knn-e5len": 0.8322702300673532,
+    "d4-knnfeat-lgb": 0.7633513661258403,
+    "d5-srckernel-lgb": 0.7607505608584629,
+    "e1-richknn-lgb": 0.7655830885708326,
+    "e10-blende1e6-affi": 0.7383061145827156,
+    "e15-e2e9-stack": 0.7373975585086925,
+    "e18-e1e4e9-stack": 0.733966255589599
+   },
+   "Qwen/Qwen2.5-32B-Instruct": {
+    "rows": 2206,
+    "s01-baseline": 1.333833835383684,
+    "b5-lgbens": 0.8072869283917603,
+    "c3-knn-e5len": 0.828854032105565,
+    "d4-knnfeat-lgb": 0.7502784522839375,
+    "d5-srckernel-lgb": 0.7507813448330343,
+    "e1-richknn-lgb": 0.7645198164608739,
+    "e10-blende1e6-affi": 0.7320640372466138,
+    "e15-e2e9-stack": 0.727424643608505,
+    "e18-e1e4e9-stack": 0.726203783215575
+   },
+   "Qwen/Qwen2.5-7B-Instruct-1M": {
+    "rows": 2206,
+    "s01-baseline": 1.5327979566032977,
+    "b5-lgbens": 0.9332727036705852,
+    "c3-knn-e5len": 0.9473080418290198,
+    "d4-knnfeat-lgb": 0.8715423041929058,
+    "d5-srckernel-lgb": 0.8695891871079485,
+    "e1-richknn-lgb": 0.8811532674530581,
+    "e10-blende1e6-affi": 0.8416977665644002,
+    "e15-e2e9-stack": 0.8352576556978387,
+    "e18-e1e4e9-stack": 0.8350149019384958
+   },
+   "google/gemma-3-12b-it": {
+    "rows": 1728,
+    "s01-baseline": 2.1149115633529334,
+    "b5-lgbens": 1.0986448569262963,
+    "c3-knn-e5len": 1.178440410621446,
+    "d4-knnfeat-lgb": 1.0559728105710884,
+    "d5-srckernel-lgb": 1.0517416687538033,
+    "e1-richknn-lgb": 1.0567946422645509,
+    "e10-blende1e6-affi": 1.0152192403080742,
+    "e15-e2e9-stack": 1.0074218512932478,
+    "e18-e1e4e9-stack": 1.0099537497581978
+   },
+   "google/gemma-3-4b-it": {
+    "rows": 2206,
+    "s01-baseline": 1.8701673164466146,
+    "b5-lgbens": 1.057648275716352,
+    "c3-knn-e5len": 1.105531951878152,
+    "d4-knnfeat-lgb": 1.0132242982933288,
+    "d5-srckernel-lgb": 0.9995933717314935,
+    "e1-richknn-lgb": 1.0028594157523374,
+    "e10-blende1e6-affi": 0.9612218845593252,
+    "e15-e2e9-stack": 0.9546566948628876,
+    "e18-e1e4e9-stack": 0.9538525068961782
+   },
+   "meta-llama/Llama-3.1-8B-Instruct": {
+    "rows": 2206,
+    "s01-baseline": 1.3791752280542449,
+    "b5-lgbens": 0.9106936951413529,
+    "c3-knn-e5len": 0.9245614696286423,
+    "d4-knnfeat-lgb": 0.8486725901213041,
+    "d5-srckernel-lgb": 0.8490074200686689,
+    "e1-richknn-lgb": 0.8621425379863037,
+    "e10-blende1e6-affi": 0.8257456828462818,
+    "e15-e2e9-stack": 0.8198078086327537,
+    "e18-e1e4e9-stack": 0.8199602496265396
+   },
+   "meta-llama/Llama-3.2-1B-Instruct": {
+    "rows": 1914,
+    "s01-baseline": 1.4159331547217826,
+    "b5-lgbens": 0.9276069599134077,
+    "c3-knn-e5len": 0.9281070996679998,
+    "d4-knnfeat-lgb": 0.8446817341717222,
+    "d5-srckernel-lgb": 0.8448509239606706,
+    "e1-richknn-lgb": 0.8620641006934836,
+    "e10-blende1e6-affi": 0.8239273940474289,
+    "e15-e2e9-stack": 0.8163170728602459,
+    "e18-e1e4e9-stack": 0.8169232143890159
+   },
+   "meta-llama/Llama-3.2-3B-Instruct": {
+    "rows": 2206,
+    "s01-baseline": 1.633628152226055,
+    "b5-lgbens": 1.0986195518108473,
+    "c3-knn-e5len": 1.0870171054413595,
+    "d4-knnfeat-lgb": 1.0082393049528702,
+    "d5-srckernel-lgb": 1.005298174446721,
+    "e1-richknn-lgb": 1.019512758641498,
+    "e10-blende1e6-affi": 0.985501972108505,
+    "e15-e2e9-stack": 0.9789302405146517,
+    "e18-e1e4e9-stack": 0.9800323192689051
+   },
+   "meta-llama/Llama-3.3-70B-Instruct": {
+    "rows": 2205,
+    "s01-baseline": 1.3946969018455593,
+    "b5-lgbens": 0.9268756117873395,
+    "c3-knn-e5len": 0.9494460298600449,
+    "d4-knnfeat-lgb": 0.8643426193788677,
+    "d5-srckernel-lgb": 0.8671826651888502,
+    "e1-richknn-lgb": 0.8749966658138577,
+    "e10-blende1e6-affi": 0.8369096192683211,
+    "e15-e2e9-stack": 0.8318180884972415,
+    "e18-e1e4e9-stack": 0.8299055218513273
+   },
+   "microsoft/Phi-4-mini-instruct": {
+    "rows": 2205,
+    "s01-baseline": 1.418817911097049,
+    "b5-lgbens": 0.9486564625382852,
+    "c3-knn-e5len": 0.9548951371760954,
+    "d4-knnfeat-lgb": 0.8917605150570876,
+    "d5-srckernel-lgb": 0.8913693267751343,
+    "e1-richknn-lgb": 0.9027143756397332,
+    "e10-blende1e6-affi": 0.8731344178575018,
+    "e15-e2e9-stack": 0.8685607802899893,
+    "e18-e1e4e9-stack": 0.8690538215346751
+   },
+   "mistralai/Ministral-8B-Instruct-2410": {
+    "rows": 2206,
+    "s01-baseline": 1.4490328849253888,
+    "b5-lgbens": 0.9258871290168748,
+    "c3-knn-e5len": 0.930069602085853,
+    "d4-knnfeat-lgb": 0.8594356831392094,
+    "d5-srckernel-lgb": 0.8632875444008591,
+    "e1-richknn-lgb": 0.8768456800597956,
+    "e10-blende1e6-affi": 0.8413259895958045,
+    "e15-e2e9-stack": 0.834074454375791,
+    "e18-e1e4e9-stack": 0.83605251530453
+   },
+   "mistralai/Mistral-7B-Instruct-v0.3": {
+    "rows": 2206,
+    "s01-baseline": 1.2348700854636936,
+    "b5-lgbens": 0.8453240513988552,
+    "c3-knn-e5len": 0.8539147218253352,
+    "d4-knnfeat-lgb": 0.7976699672012262,
+    "d5-srckernel-lgb": 0.7955252435462367,
+    "e1-richknn-lgb": 0.8119656711725229,
+    "e10-blende1e6-affi": 0.7835227450004806,
+    "e15-e2e9-stack": 0.7801390958026664,
+    "e18-e1e4e9-stack": 0.7792282002096056
+   },
+   "mistralai/Mixtral-8x7B-Instruct-v0.1": {
+    "rows": 2206,
+    "s01-baseline": 1.29989433296775,
+    "b5-lgbens": 1.0110437926946576,
+    "c3-knn-e5len": 1.0049734226604106,
+    "d4-knnfeat-lgb": 0.9643152378399148,
+    "d5-srckernel-lgb": 0.9646838899723444,
+    "e1-richknn-lgb": 0.9784848641185963,
+    "e10-blende1e6-affi": 0.9556990241014569,
+    "e15-e2e9-stack": 0.9553936821621793,
+    "e18-e1e4e9-stack": 0.9533847972689674
+   }
+  },
+  "source": {
+   "Alpaca": {
+    "rows": 4993,
+    "s01-baseline": 2.0812636815283696,
+    "b5-lgbens": 1.359774106929811,
+    "c3-knn-e5len": 1.3629464111153458,
+    "d4-knnfeat-lgb": 1.186160260474467,
+    "d5-srckernel-lgb": 1.1932227747332207,
+    "e1-richknn-lgb": 1.2252730891600954,
+    "e10-blende1e6-affi": 1.1757069835624854,
+    "e15-e2e9-stack": 1.1692146879831888,
+    "e18-e1e4e9-stack": 1.1660566566523933
+   },
+   "Apps": {
+    "rows": 4863,
+    "s01-baseline": 1.0826909695817741,
+    "b5-lgbens": 0.6069277215688151,
+    "c3-knn-e5len": 0.621161200365767,
+    "d4-knnfeat-lgb": 0.5997293464160693,
+    "d5-srckernel-lgb": 0.5978697795798904,
+    "e1-richknn-lgb": 0.597950733378135,
+    "e10-blende1e6-affi": 0.5893375065975969,
+    "e15-e2e9-stack": 0.5898685450928082,
+    "e18-e1e4e9-stack": 0.5887042411712667
+   },
+   "BigCodeBench": {
+    "rows": 2887,
+    "s01-baseline": 0.8461680496879004,
+    "b5-lgbens": 0.40446947887253865,
+    "c3-knn-e5len": 0.42023313083839725,
+    "d4-knnfeat-lgb": 0.40217573829692727,
+    "d5-srckernel-lgb": 0.39568094383444974,
+    "e1-richknn-lgb": 0.39189675143875197,
+    "e10-blende1e6-affi": 0.38854514648599014,
+    "e15-e2e9-stack": 0.39084992231939425,
+    "e18-e1e4e9-stack": 0.3887646522433522
+   },
+   "DS1000": {
+    "rows": 2524,
+    "s01-baseline": 1.3296075653642163,
+    "b5-lgbens": 0.720996503568205,
+    "c3-knn-e5len": 0.72537834953533,
+    "d4-knnfeat-lgb": 0.7160305984977687,
+    "d5-srckernel-lgb": 0.7084505604834345,
+    "e1-richknn-lgb": 0.7024791302297703,
+    "e10-blende1e6-affi": 0.6964930042572809,
+    "e15-e2e9-stack": 0.7011670352870585,
+    "e18-e1e4e9-stack": 0.6961261718505815
+   },
+   "DollyDataset": {
+    "rows": 5185,
+    "s01-baseline": 1.8467601893398868,
+    "b5-lgbens": 1.1775228277813012,
+    "c3-knn-e5len": 1.2204866425375491,
+    "d4-knnfeat-lgb": 1.1266570848459219,
+    "d5-srckernel-lgb": 1.1342015740538518,
+    "e1-richknn-lgb": 1.161614622956689,
+    "e10-blende1e6-affi": 1.089780831899113,
+    "e15-e2e9-stack": 1.0702739322038746,
+    "e18-e1e4e9-stack": 1.0762820558642554
+   },
+   "Mbpp": {
+    "rows": 2521,
+    "s01-baseline": 1.0293240440275548,
+    "b5-lgbens": 0.5675711124487823,
+    "c3-knn-e5len": 0.528187988720811,
+    "d4-knnfeat-lgb": 0.5148927133730569,
+    "d5-srckernel-lgb": 0.5177665912060136,
+    "e1-richknn-lgb": 0.5128163758480574,
+    "e10-blende1e6-affi": 0.5080164610580097,
+    "e15-e2e9-stack": 0.5111907686379665,
+    "e18-e1e4e9-stack": 0.510255787895681
+   },
+   "ShareGPT": {
+    "rows": 4933,
+    "s01-baseline": 1.5830656489481958,
+    "b5-lgbens": 1.2360446467267152,
+    "c3-knn-e5len": 1.2700285938553253,
+    "d4-knnfeat-lgb": 1.1641248321665003,
+    "d5-srckernel-lgb": 1.1486240515598143,
+    "e1-richknn-lgb": 1.1588572065275704,
+    "e10-blende1e6-affi": 1.1076355996892988,
+    "e15-e2e9-stack": 1.1000361863845098,
+    "e18-e1e4e9-stack": 1.1004216259001394
+   }
+  },
+  "category": {
+   "brainstorming": {
+    "rows": 481,
+    "s01-baseline": 1.309296287940929,
+    "b5-lgbens": 1.0183431595044983,
+    "c3-knn-e5len": 0.8338043587415919,
+    "d4-knnfeat-lgb": 0.8226667422302576,
+    "d5-srckernel-lgb": 0.8065356741345617,
+    "e1-richknn-lgb": 0.7976160826193611,
+    "e10-blende1e6-affi": 0.7706330699691044,
+    "e15-e2e9-stack": 0.7801322500773226,
+    "e18-e1e4e9-stack": 0.7731608379787575
+   },
+   "classification": {
+    "rows": 624,
+    "s01-baseline": 1.9143288796511366,
+    "b5-lgbens": 1.0541403595948218,
+    "c3-knn-e5len": 1.1396443372754674,
+    "d4-knnfeat-lgb": 1.1596405817043753,
+    "d5-srckernel-lgb": 1.211534557986093,
+    "e1-richknn-lgb": 1.225379610681474,
+    "e10-blende1e6-affi": 1.0994226996937948,
+    "e15-e2e9-stack": 1.0783028105514725,
+    "e18-e1e4e9-stack": 1.0950097276945416
+   },
+   "closed_qa": {
+    "rows": 857,
+    "s01-baseline": 2.640424623502713,
+    "b5-lgbens": 1.49581558087196,
+    "c3-knn-e5len": 1.6756357068632899,
+    "d4-knnfeat-lgb": 1.3925280166487004,
+    "d5-srckernel-lgb": 1.4014885005736986,
+    "e1-richknn-lgb": 1.4644119091957544,
+    "e10-blende1e6-affi": 1.3824100452507724,
+    "e15-e2e9-stack": 1.3491227088643476,
+    "e18-e1e4e9-stack": 1.3585912028860694
+   },
+   "creative_writing": {
+    "rows": 234,
+    "s01-baseline": 1.3797948453385713,
+    "b5-lgbens": 0.8206234764032053,
+    "c3-knn-e5len": 1.0012072305001174,
+    "d4-knnfeat-lgb": 0.9404161766909084,
+    "d5-srckernel-lgb": 0.8848962205779265,
+    "e1-richknn-lgb": 0.8916995524935188,
+    "e10-blende1e6-affi": 0.779843896443792,
+    "e15-e2e9-stack": 0.7482776653556249,
+    "e18-e1e4e9-stack": 0.7587773876767264
+   },
+   "general_qa": {
+    "rows": 663,
+    "s01-baseline": 1.2518271060450317,
+    "b5-lgbens": 0.7002263849035304,
+    "c3-knn-e5len": 0.6651606280418183,
+    "d4-knnfeat-lgb": 0.6131851471066992,
+    "d5-srckernel-lgb": 0.6108254999264144,
+    "e1-richknn-lgb": 0.6028576980879913,
+    "e10-blende1e6-affi": 0.5904855027886639,
+    "e15-e2e9-stack": 0.6033070807237271,
+    "e18-e1e4e9-stack": 0.5969766664429241
+   },
+   "information_extraction": {
+    "rows": 559,
+    "s01-baseline": 2.8271824544559268,
+    "b5-lgbens": 1.7667399215267552,
+    "c3-knn-e5len": 2.072064647472119,
+    "d4-knnfeat-lgb": 1.7333134393284793,
+    "d5-srckernel-lgb": 1.689375038584342,
+    "e1-richknn-lgb": 1.7517076899187791,
+    "e10-blende1e6-affi": 1.6564022516847896,
+    "e15-e2e9-stack": 1.6005789067531928,
+    "e18-e1e4e9-stack": 1.6293748742297207
+   },
+   "open_qa": {
+    "rows": 1378,
+    "s01-baseline": 1.6121325245150282,
+    "b5-lgbens": 1.0816197529092917,
+    "c3-knn-e5len": 1.0620529027491616,
+    "d4-knnfeat-lgb": 0.9863439174095707,
+    "d5-srckernel-lgb": 1.0032050203346727,
+    "e1-richknn-lgb": 1.00817225198435,
+    "e10-blende1e6-affi": 0.9604104765381622,
+    "e15-e2e9-stack": 0.9597892647312912,
+    "e18-e1e4e9-stack": 0.9572111529792771
+   },
+   "summarization": {
+    "rows": 389,
+    "s01-baseline": 1.371588606796755,
+    "b5-lgbens": 1.3922355856506274,
+    "c3-knn-e5len": 1.2414613149273594,
+    "d4-knnfeat-lgb": 1.4763464781734248,
+    "d5-srckernel-lgb": 1.5346995022602627,
+    "e1-richknn-lgb": 1.6526022879939992,
+    "e10-blende1e6-affi": 1.5057174238426894,
+    "e15-e2e9-stack": 1.4207322031394138,
+    "e18-e1e4e9-stack": 1.4340010374441035
+   },
+   "undefined": {
+    "rows": 22721,
+    "s01-baseline": 1.402221784368227,
+    "b5-lgbens": 0.8915362529460469,
+    "c3-knn-e5len": 0.90077810501689,
+    "d4-knnfeat-lgb": 0.8295408171617789,
+    "d5-srckernel-lgb": 0.8259809944379715,
+    "e1-richknn-lgb": 0.8335697759786673,
+    "e10-blende1e6-affi": 0.8080897564260633,
+    "e15-e2e9-stack": 0.8062910712494221,
+    "e18-e1e4e9-stack": 0.8045028978526075
+   }
+  },
+  "true_length_tercile": {
+   "short": {
+    "rows": 9302,
+    "s01-baseline": 2.3989462785769864,
+    "b5-lgbens": 1.4524709909284654,
+    "c3-knn-e5len": 1.5288741625346554,
+    "d4-knnfeat-lgb": 1.3517096166601312,
+    "d5-srckernel-lgb": 1.333710769307348,
+    "e1-richknn-lgb": 1.3656488869318053,
+    "e10-blende1e6-affi": 1.3173635755326918,
+    "e15-e2e9-stack": 1.307068031723196,
+    "e18-e1e4e9-stack": 1.3084184278496087
+   },
+   "medium": {
+    "rows": 9302,
+    "s01-baseline": 0.7313522770883968,
+    "b5-lgbens": 0.6115320131493039,
+    "c3-knn-e5len": 0.5869321316737308,
+    "d4-knnfeat-lgb": 0.6021007372410286,
+    "d5-srckernel-lgb": 0.6098980578541829,
+    "e1-richknn-lgb": 0.6180739183556229,
+    "e10-blende1e6-affi": 0.5953926697999111,
+    "e15-e2e9-stack": 0.5938403858624439,
+    "e18-e1e4e9-stack": 0.5930537386703137
+   },
+   "long": {
+    "rows": 9302,
+    "s01-baseline": 1.324155620249237,
+    "b5-lgbens": 0.7700166761236044,
+    "c3-knn-e5len": 0.7647358005718706,
+    "d4-knnfeat-lgb": 0.700426787752128,
+    "d5-srckernel-lgb": 0.7061384676239314,
+    "e1-richknn-lgb": 0.6998410197009329,
+    "e10-blende1e6-affi": 0.6685296038561185,
+    "e15-e2e9-stack": 0.6651106931792716,
+    "e18-e1e4e9-stack": 0.6635281346803849
+   },
+   "edges_log1p": [
+    5.5923079082993175,
+    6.179851594908182
+   ]
+  },
+  "oracle_by_source": {
+   "Alpaca": 0.2854641889516513,
+   "Apps": 0.3157599194483326,
+   "BigCodeBench": 0.22375958398384033,
+   "DS1000": 0.30900119652559616,
+   "DollyDataset": 0.2809016434047544,
+   "Mbpp": 0.2643342889048784,
+   "ShareGPT": 0.2876673550533519
+  },
+  "noise_share_of_e18_by_source": {
+   "Alpaca": 0.24481159412200798,
+   "Apps": 0.5363642681087314,
+   "BigCodeBench": 0.575565660850707,
+   "DS1000": 0.44388676797504617,
+   "DollyDataset": 0.2609925919272064,
+   "Mbpp": 0.5180427055908675,
+   "ShareGPT": 0.26141557770462887
+  },
+  "oracle_by_model": {
+   "Qwen/Qwen2.5-14B-Instruct": 0.19148759253457215,
+   "Qwen/Qwen2.5-32B-Instruct": 0.18102549951371041,
+   "Qwen/Qwen2.5-7B-Instruct-1M": 0.19003790790773678,
+   "google/gemma-3-12b-it": 0.19571233593270432,
+   "google/gemma-3-4b-it": 0.19661279480879254,
+   "meta-llama/Llama-3.1-8B-Instruct": 0.27008091413287555,
+   "meta-llama/Llama-3.2-1B-Instruct": 0.31310498466315223,
+   "meta-llama/Llama-3.2-3B-Instruct": 0.30285194712344216,
+   "meta-llama/Llama-3.3-70B-Instruct": 0.21264056751346833,
+   "microsoft/Phi-4-mini-instruct": 0.42435216940510984,
+   "mistralai/Ministral-8B-Instruct-2410": 0.38030468242543186,
+   "mistralai/Mistral-7B-Instruct-v0.3": 0.3631142749536993,
+   "mistralai/Mixtral-8x7B-Instruct-v0.1": 0.45696766244895587
+  },
+  "noise_share_of_e18_by_model": {
+   "Qwen/Qwen2.5-14B-Instruct": 0.26089427283104333,
+   "Qwen/Qwen2.5-32B-Instruct": 0.24927644787547554,
+   "Qwen/Qwen2.5-7B-Instruct-1M": 0.22758624722332715,
+   "google/gemma-3-12b-it": 0.19378346382649855,
+   "google/gemma-3-4b-it": 0.20612494425219643,
+   "meta-llama/Llama-3.1-8B-Instruct": 0.3293829356433889,
+   "meta-llama/Llama-3.2-1B-Instruct": 0.3832734572212227,
+   "meta-llama/Llama-3.2-3B-Instruct": 0.30902240790320756,
+   "meta-llama/Llama-3.3-70B-Instruct": 0.2562226204244507,
+   "microsoft/Phi-4-mini-instruct": 0.488292161992614,
+   "mistralai/Ministral-8B-Instruct-2410": 0.45488133276760356,
+   "mistralai/Mistral-7B-Instruct-v0.3": 0.4659922149327049,
+   "mistralai/Mixtral-8x7B-Instruct-v0.1": 0.4793108341542359
+  }
+ },
+ "error_profile_private": {
+  "mae_quantiles": {
+   "0.5": 0.28271272152489524,
+   "0.75": 0.5339722401059566,
+   "0.9": 0.9721295962559494,
+   "0.95": 1.3319686504554362,
+   "0.99": 2.29063378266337
+  },
+  "share_rows_mae_above": {
+   "0.25": 0.5545044076542679,
+   "0.5": 0.2701927900809862,
+   "1.0": 0.09438830359062567
+  },
+  "share_of_mae_from_worst_rows": {
+   "0.01": 0.07039154377905113,
+   "0.05": 0.22243930261948341,
+   "0.10": 0.350983459865085,
+   "0.20": 0.5287456203207834
+  }
+ },
+ "gap_closed_towards_oracle_private": {
+  "s01-baseline": 0.0,
+  "b5-lgbens": 0.44985965079956625,
+  "c3-knn-e5len": 0.436944252347994,
+  "d4-knnfeat-lgb": 0.4997702829325257,
+  "d5-srckernel-lgb": 0.5010167393301442,
+  "e1-richknn-lgb": 0.4916287063620895,
+  "e10-blende1e6-affi": 0.520022778815762,
+  "e15-e2e9-stack": 0.5242610801073923,
+  "e18-e1e4e9-stack": 0.5245439186400059
+ },
+ "answer_spread_log1p": {
+  "train": {
+   "Alpaca": {
+    "rows": 14979,
+    "iqr_of_row_medians": 1.9687497667043266,
+    "mean_inner_iqr": 0.2412731302615598,
+    "mean_answers_per_row": 9.994125108485212
+   },
+   "Apps": {
+    "rows": 14604,
+    "iqr_of_row_medians": 0.5778233407513653,
+    "mean_inner_iqr": 0.2573477888408768,
+    "mean_answers_per_row": 9.975554642563681
+   },
+   "BigCodeBench": {
+    "rows": 8639,
+    "iqr_of_row_medians": 0.40071741618073364,
+    "mean_inner_iqr": 0.18622347854170163,
+    "mean_answers_per_row": 9.993980784813058
+   },
+   "DS1000": {
+    "rows": 7592,
+    "iqr_of_row_medians": 0.725077359020462,
+    "mean_inner_iqr": 0.2655835266208499,
+    "mean_answers_per_row": 10.004478398314015
+   },
+   "DollyDataset": {
+    "rows": 15569,
+    "iqr_of_row_medians": 1.5652225006121725,
+    "mean_inner_iqr": 0.24720209988426942,
+    "mean_answers_per_row": 10.002183826835378
+   },
+   "Mbpp": {
+    "rows": 7629,
+    "iqr_of_row_medians": 0.59972250413563,
+    "mean_inner_iqr": 0.21169736378191634,
+    "mean_answers_per_row": 9.9968541093197
+   },
+   "ShareGPT": {
+    "rows": 14801,
+    "iqr_of_row_medians": 1.0174492945793503,
+    "mean_inner_iqr": 0.24961522935459393,
+    "mean_answers_per_row": 10.08398081210729
+   }
+  },
+  "public": {
+   "Alpaca": {
+    "rows": 5005,
+    "iqr_of_row_medians": 1.8408457602709767,
+    "mean_inner_iqr": 0.24972143261251836,
+    "mean_answers_per_row": 9.994005994005994
+   },
+   "Apps": {
+    "rows": 4867,
+    "iqr_of_row_medians": 0.5664855555275139,
+    "mean_inner_iqr": 0.25899325065804857,
+    "mean_answers_per_row": 9.9761660160263
+   },
+   "BigCodeBench": {
+    "rows": 2882,
+    "iqr_of_row_medians": 0.398846985875843,
+    "mean_inner_iqr": 0.19049284097171484,
+    "mean_answers_per_row": 9.995142262317835
+   },
+   "DS1000": {
+    "rows": 2522,
+    "iqr_of_row_medians": 0.690530852088945,
+    "mean_inner_iqr": 0.25418846903244485,
+    "mean_answers_per_row": 9.990483743061063
+   },
+   "DollyDataset": {
+    "rows": 5183,
+    "iqr_of_row_medians": 1.6166862195070202,
+    "mean_inner_iqr": 0.2260306030924291,
+    "mean_answers_per_row": 9.993247154157824
+   },
+   "Mbpp": {
+    "rows": 2509,
+    "iqr_of_row_medians": 0.6353907369990237,
+    "mean_inner_iqr": 0.2139831976623508,
+    "mean_answers_per_row": 9.99561578318055
+   },
+   "ShareGPT": {
+    "rows": 4937,
+    "iqr_of_row_medians": 0.8976438504604216,
+    "mean_inner_iqr": 0.2450311874743757,
+    "mean_answers_per_row": 9.998379582742556
+   }
+  },
+  "private": {
+   "Alpaca": {
+    "rows": 4993,
+    "iqr_of_row_medians": 1.8617073577435583,
+    "mean_inner_iqr": 0.24057146251801587,
+    "mean_answers_per_row": 9.988784298017224
+   },
+   "Apps": {
+    "rows": 4863,
+    "iqr_of_row_medians": 0.5609288408147153,
+    "mean_inner_iqr": 0.25657265414832636,
+    "mean_answers_per_row": 9.97182808965659
+   },
+   "BigCodeBench": {
+    "rows": 2887,
+    "iqr_of_row_medians": 0.3747476679893387,
+    "mean_inner_iqr": 0.18704340262171204,
+    "mean_answers_per_row": 9.997575337720818
+   },
+   "DS1000": {
+    "rows": 2524,
+    "iqr_of_row_medians": 0.6901266052135178,
+    "mean_inner_iqr": 0.268952544662125,
+    "mean_answers_per_row": 9.990491283676704
+   },
+   "DollyDataset": {
+    "rows": 5185,
+    "iqr_of_row_medians": 1.724307431009807,
+    "mean_inner_iqr": 0.2387424175832986,
+    "mean_answers_per_row": 9.994021215043395
+   },
+   "Mbpp": {
+    "rows": 2521,
+    "iqr_of_row_medians": 0.5713536811188256,
+    "mean_inner_iqr": 0.21359962208587185,
+    "mean_answers_per_row": 9.995239984133281
+   },
+   "ShareGPT": {
+    "rows": 4933,
+    "iqr_of_row_medians": 0.8948910434448534,
+    "mean_inner_iqr": 0.24270761730504403,
+    "mean_answers_per_row": 9.997364686803163
+   }
+  }
+ }
+}

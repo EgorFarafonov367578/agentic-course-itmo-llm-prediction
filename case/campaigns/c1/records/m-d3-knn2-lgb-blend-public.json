@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "evaluation_id": "4f8ffbd5b8582aedb40b2a3e5f10bff8c2aed30b809d387b7638c890cac41635",
+  "scores": [
+    {
+      "candidate_id": "d3-knn2-lgb-blend",
+      "score": 0.8888899751360779
+    }
+  ]
+}
